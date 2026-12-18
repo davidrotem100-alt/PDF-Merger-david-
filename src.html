@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e4002b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מיזוג PDF">
+<title>מיזוג PDF</title>
+<!--PWA-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--card:light-dark(#f6f6f6,#181818);--red:#e4002b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{background:var(--red);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px dashed var(--red);border-radius:14px;color:var(--red);font-weight:700;font-size:18px;cursor:pointer;background:transparent;width:100%}
+.pick input{display:none}
+.pick.drag{background:color-mix(in srgb,var(--red) 10%,transparent)}
+ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+li .n{font-weight:800;font-size:20px;color:var(--red);text-align:center}
+li .nm{overflow-wrap:anywhere;font-weight:600;font-size:15px}
+li .meta{color:var(--mut);font-size:13px}
+li .err{color:var(--red);font-size:13px}
+.act{display:flex;gap:4px}
+.act button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:18px;cursor:pointer}
+.act button:disabled{opacity:.3}
+.empty{color:var(--mut);text-align:center;padding:28px 8px}
+.sum{color:var(--mut);font-size:14px;margin:0 0 12px}
+label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.go{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.go:disabled{opacity:.4}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row button,.row a{flex:1 1 140px;min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid var(--red);border-radius:12px;background:transparent;color:var(--red);font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+#status{min-height:24px;margin-top:10px;font-size:15px}
+button:focus-visible,.pick:focus-within,a:focus-visible,input:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px}
+.clear{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px}
+</style>
+</head>
+<body>
+<header><h1>מיזוג PDF</h1><p>הכול קורה על המכשיר, בלי אינטרנט ובלי העלאה לשרת</p></header>
+<main>
+  <label class="pick" id="drop">＋ בחירת קובצי PDF<input type="file" id="file" accept="application/pdf,.pdf" multiple></label>
+  <ul id="list"></ul>
+  <p class="sum" id="sum"></p>
+  <label class="f" for="name">שם הקובץ הממוזג</label>
+  <input type="text" id="name" value="ממוזג">
+  <button class="go" id="go" disabled>מיזוג</button>
+  <div id="status" role="status"></div>
+  <div class="row" id="out" hidden>
+    <a id="dl" download>שמירה למכשיר</a>
+    <button id="share" hidden>שיתוף</button>
+  </div>
+  <footer>הקבצים לא יוצאים מהטלפון. <button class="clear" id="clr">ניקוי הרשימה</button></footer>
+</main>
+<script>/*PDFLIB*/</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let items=[],outBlob=null,outUrl=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+
+function render(){
+  $('list').innerHTML=items.length?items.map((it,i)=>`<li>
+    <span class="n">${i+1}</span>
+    <div><div class="nm">${esc(it.file.name)}</div>
+    ${it.err?`<div class="err">${esc(it.err)}</div>`:`<div class="meta">${it.pages==null?'קורא…':it.pages+' עמודים'} · <bdi>${kb(it.file.size)}</bdi></div>`}</div>
+    <div class="act">
+      <button data-a="up" data-i="${i}" aria-label="הזזה למעלה" ${i?'':'disabled'}>↑</button>
+      <button data-a="dn" data-i="${i}" aria-label="הזזה למטה" ${i<items.length-1?'':'disabled'}>↓</button>
+      <button data-a="rm" data-i="${i}" aria-label="הסרה">✕</button>
+    </div></li>`).join(''):'<li class="empty" style="display:block">עוד לא נבחרו קבצים. אפשר לבחור כמה בבת אחת.</li>';
+  const ok=items.filter(x=>!x.err&&x.pages!=null);
+  const pages=ok.reduce((a,x)=>a+x.pages,0);
+  $('sum').textContent=items.length?`${items.length} קבצים · ${pages} עמודים בסך הכול`:'';
+  $('go').disabled=ok.length<2||items.some(x=>x.pages==null&&!x.err);
+}
+
+async function add(files){
+  resetOut();
+  for(const f of files){
+    if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;
+    const it={file:f,pages:null,bytes:null,err:null};items.push(it);render();
+    try{
+      it.bytes=await f.arrayBuffer();
+      const d=await PDFLib.PDFDocument.load(it.bytes,{ignoreEncryption:true});
+      it.pages=d.getPageCount();
+    }catch(e){it.err='לא ניתן לקרוא את הקובץ (פגום או מוגן בסיסמה)'}
+    render();
+  }
+}
+
+function resetOut(){
+  $('out').hidden=true;$('status').textContent='';
+  if(outUrl)URL.revokeObjectURL(outUrl);outUrl=null;outBlob=null;
+}
+
+$('file').addEventListener('change',e=>{add([...e.target.files]);e.target.value=''});
+const dz=$('drop');
+['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove('drag')));
+dz.addEventListener('drop',e=>{e.preventDefault();add([...e.dataTransfer.files])});
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.a;
+  if(a==='rm')items.splice(i,1);
+  else{const j=a==='up'?i-1:i+1;[items[i],items[j]]=[items[j],items[i]]}
+  resetOut();render();
+});
+$('clr').addEventListener('click',()=>{items=[];resetOut();render()});
+
+$('go').addEventListener('click',async()=>{
+  const ok=items.filter(x=>!x.err&&x.bytes);
+  $('go').disabled=true;resetOut();
+  try{
+    const out=await PDFLib.PDFDocument.create();
+    for(let k=0;k<ok.length;k++){
+      $('status').textContent=`ממזג קובץ ${k+1} מתוך ${ok.length}…`;
+      const src=await PDFLib.PDFDocument.load(ok[k].bytes,{ignoreEncryption:true});
+      const pages=await out.copyPages(src,src.getPageIndices());
+      pages.forEach(p=>out.addPage(p));
+      await new Promise(r=>setTimeout(r));
+    }
+    $('status').textContent='שומר…';
+    const bytes=await out.save();
+    outBlob=new Blob([bytes],{type:'application/pdf'});
+    outUrl=URL.createObjectURL(outBlob);
+    let nm=($('name').value.trim()||'ממוזג').replace(/[\\/:*?"<>|]/g,'_');
+    if(!/\.pdf$/i.test(nm))nm+='.pdf';
+    $('dl').href=outUrl;$('dl').download=nm;
+    const f=new File([outBlob],nm,{type:'application/pdf'});
+    $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
+    $('share').onclick=()=>navigator.share({files:[f],title:nm}).catch(()=>{});
+    $('out').hidden=false;
+    $('status').textContent=`מוכן: ${out.getPageCount()} עמודים, ${kb(outBlob.size)}`.replace(/(\d\S* [KM]B)/,'\u2066$1\u2069');
+  }catch(e){$('status').textContent='המיזוג נכשל: '+e.message}
+  render();
+});
+
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
