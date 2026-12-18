@@ -4,159 +4,449 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e4002b">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="מיזוג PDF">
-<title>מיזוג PDF</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="כלי PDF">
+<title>כלי PDF</title>
 <!--PWA-->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--card:light-dark(#f6f6f6,#181818);--red:#e4002b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{background:var(--red);color:#fff;padding:22px 18px 18px}
+header{background:var(--red);color:#fff;padding:20px 18px 14px}
 header h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
 header p{margin:6px 0 0;opacity:.9;font-size:15px}
+#inst{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--red);font-size:16px;font-weight:800;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--red);position:sticky;top:0;z-index:2;scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{background:#fff;color:var(--red)}
 main{max-width:720px;margin:0 auto;padding:16px}
-.pick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px dashed var(--red);border-radius:14px;color:var(--red);font-weight:700;font-size:18px;cursor:pointer;background:transparent;width:100%}
+h2{font-size:22px;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px dashed var(--red);border-radius:14px;color:var(--red);font-weight:700;font-size:18px;cursor:pointer;width:100%;text-align:center;padding:8px}
 .pick input{display:none}
 .pick.drag{background:color-mix(in srgb,var(--red) 10%,transparent)}
-ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
-li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-li .n{font-weight:800;font-size:20px;color:var(--red);text-align:center}
-li .nm{overflow-wrap:anywhere;font-weight:600;font-size:15px}
-li .meta{color:var(--mut);font-size:13px}
-li .err{color:var(--red);font-size:13px}
+ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+li.off{opacity:.45}
+.n{font-weight:800;font-size:20px;color:var(--red);text-align:center;min-width:24px}
+.th{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:6px;overflow:hidden}
+.th img{max-width:100%;max-height:100%;transition:transform .2s;background:#fff}
+.nm{overflow-wrap:anywhere;font-weight:600;font-size:15px}
+.meta{color:var(--mut);font-size:13px}
+.err{color:var(--red);font-size:14px}
 .act{display:flex;gap:4px}
-.act button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:18px;cursor:pointer}
+.act button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:18px;cursor:pointer;padding:0}
 .act button:disabled{opacity:.3}
-.empty{color:var(--mut);text-align:center;padding:28px 8px}
+.empty{display:block;color:var(--mut);text-align:center;padding:24px 8px;background:none;border:0}
 .sum{color:var(--mut);font-size:14px;margin:0 0 12px}
-label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
-input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.go{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input[type=text],select{width:100%;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+fieldset{border:0;padding:0;margin:12px 0 0}
+legend{font-size:14px;color:var(--mut);margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.opt input{width:22px;height:22px;accent-color:var(--red)}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.note{background:var(--card);border-inline-start:4px solid var(--red);padding:10px 12px;border-radius:8px;font-size:15px}
+.go{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
 .go:disabled{opacity:.4}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.row button,.row a{flex:1 1 140px;min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid var(--red);border-radius:12px;background:transparent;color:var(--red);font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
-#status{min-height:24px;margin-top:10px;font-size:15px}
-button:focus-visible,.pick:focus-within,a:focus-visible,input:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
-#inst{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--red);font-size:16px;font-weight:800;cursor:pointer}
+.status{min-height:24px;margin-top:10px;font-size:15px}
+.res{display:grid;gap:8px;margin-top:8px}
+.res>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.row button{flex:1 1 120px;min-height:46px;border:2px solid var(--red);border-radius:12px;background:transparent;color:var(--red);font-size:16px;font-weight:700;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button:focus-visible,.pick:focus-within,input:focus-visible,select:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px}
-.clear{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px}
+@media(prefers-reduced-motion:reduce){.th img{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>מיזוג PDF</h1><p>הכול קורה על המכשיר, בלי אינטרנט ובלי העלאה לשרת</p><button id="inst" hidden>התקנת האפליקציה בטלפון</button></header>
+<header><h1>כלי PDF</h1><p>הכול קורה על המכשיר, בלי העלאה לשרת</p><button id="inst" hidden>התקנת האפליקציה בטלפון</button></header>
+<nav id="tabs" role="tablist">
+  <button data-t="merge" role="tab" aria-selected="true">מיזוג</button>
+  <button data-t="split" role="tab">פיצול</button>
+  <button data-t="edit" role="tab">עריכת עמודים</button>
+  <button data-t="img" role="tab">תמונות ל-PDF</button>
+  <button data-t="tr" role="tab">תרגום</button>
+</nav>
 <main>
-  <label class="pick" id="drop">＋ בחירת קובצי PDF<input type="file" id="file" accept="application/pdf,.pdf" multiple></label>
-  <ul id="list"></ul>
-  <p class="sum" id="sum"></p>
-  <label class="f" for="name">שם הקובץ הממוזג</label>
-  <input type="text" id="name" value="ממוזג">
-  <button class="go" id="go" disabled>מיזוג</button>
-  <div id="status" role="status"></div>
-  <div class="row" id="out" hidden>
-    <a id="dl" download>שמירה למכשיר</a>
-    <button id="share" hidden>שיתוף</button>
+
+<section id="t-merge">
+  <h2>מיזוג קבצים</h2><p class="lead">מחברים כמה קובצי PDF לקובץ אחד, בסדר שבוחרים.</p>
+  <label class="pick">＋ בחירת קובצי PDF<input type="file" id="mFile" accept="application/pdf,.pdf" multiple></label>
+  <ul id="mList"></ul><p class="sum" id="mSum"></p>
+  <label class="f" for="mName">שם הקובץ החדש</label><input type="text" id="mName" value="ממוזג">
+  <button class="go" id="mGo" disabled>מיזוג</button>
+  <div class="status" id="mStat" role="status"></div><div class="res" id="mRes"></div>
+</section>
+
+<section id="t-split" hidden>
+  <h2>פיצול קובץ</h2><p class="lead">מפרקים קובץ לכמה קבצים, או מוציאים ממנו רק חלק מהעמודים.</p>
+  <label class="pick">＋ בחירת קובץ PDF<input type="file" id="sFile" accept="application/pdf,.pdf"></label>
+  <p class="sum" id="sInfo"></p>
+  <fieldset><legend>איך לפצל</legend>
+    <label class="opt"><input type="radio" name="sMode" id="sEach" value="each" checked> כל עמוד בקובץ נפרד</label>
+    <label class="opt"><input type="radio" name="sMode" id="sByRange" value="ranges"> לפי טווחי עמודים</label>
+  </fieldset>
+  <input type="text" id="sRanges" placeholder="לדוגמה: 1-3, 4, 5-8" aria-label="טווחי עמודים">
+  <p class="hint">כל טווח יוצא כקובץ נפרד. כדי להוציא כמה עמודים לקובץ אחד, כותבים טווח אחד, למשל 2-5.</p>
+  <button class="go" id="sGo" disabled>פיצול</button>
+  <div class="status" id="sStat" role="status"></div><div class="res" id="sRes"></div>
+</section>
+
+<section id="t-edit" hidden>
+  <h2>עריכת עמודים</h2><p class="lead">מסובבים, מוחקים ומשנים את סדר העמודים בקובץ.</p>
+  <label class="pick">＋ בחירת קובץ PDF<input type="file" id="eFile" accept="application/pdf,.pdf"></label>
+  <ul id="eList"></ul><p class="sum" id="eSum"></p>
+  <label class="f" for="eName">שם הקובץ החדש</label><input type="text" id="eName" value="ערוך">
+  <button class="go" id="eGo" disabled>שמירת הקובץ</button>
+  <div class="status" id="eStat" role="status"></div><div class="res" id="eRes"></div>
+</section>
+
+<section id="t-img" hidden>
+  <h2>תמונות ל-PDF</h2><p class="lead">הופכים תמונות (למשל צילומי מסמכים) לקובץ PDF אחד.</p>
+  <label class="pick">＋ בחירת תמונות<input type="file" id="iFile" accept="image/*" multiple></label>
+  <ul id="iList"></ul>
+  <label class="f" for="iSize">גודל העמוד</label>
+  <select id="iSize"><option value="a4">A4, התמונה מותאמת לעמוד</option><option value="img">בגודל התמונה</option></select>
+  <label class="f" for="iName">שם הקובץ החדש</label><input type="text" id="iName" value="תמונות">
+  <button class="go" id="iGo" disabled>יצירת PDF</button>
+  <div class="status" id="iStat" role="status"></div><div class="res" id="iRes"></div>
+</section>
+
+<section id="t-tr" hidden>
+  <h2>תרגום קובץ</h2><p class="lead">מתרגמים את הטקסט שבקובץ לשפה אחרת ומקבלים קובץ PDF חדש.</p>
+  <p class="note" id="trNote" hidden>התרגום עובד רק באפליקציה לאנדרואיד.</p>
+  <label class="pick">＋ בחירת קובץ PDF<input type="file" id="trFile" accept="application/pdf,.pdf"></label>
+  <p class="sum" id="trInfo"></p>
+  <div class="two">
+    <div><label class="f" for="trSrc">משפה</label><select id="trSrc"></select></div>
+    <div><label class="f" for="trTgt">לשפה</label><select id="trTgt"></select></div>
   </div>
-  <footer>הקבצים לא יוצאים מהטלפון. <button class="clear" id="clr">ניקוי הרשימה</button></footer>
+  <label class="f" for="trName">שם הקובץ החדש</label><input type="text" id="trName" value="מתורגם">
+  <button class="go" id="trGo" disabled>תרגום</button>
+  <div class="status" id="trStat" role="status"></div><div class="res" id="trRes"></div>
+  <p class="hint">בפעם הראשונה בכל שפה צריך אינטרנט, כדי להוריד את חבילת השפה (בערך 30MB). אחר כך התרגום עובד גם בלי אינטרנט.</p>
+  <p class="hint">בקובץ המתורגם יש רק הטקסט, בלי העיצוב והתמונות של המקור. קובץ סרוק (צילום של דף) אי אפשר לתרגם, כי אין בו טקסט.</p>
+</section>
+
+<footer>הקבצים לא יוצאים מהטלפון.</footer>
 </main>
 <script>/*PDFLIB*/</script>
+<script type="text/plain" id="pdfjsMain">/*PDFJS*/</script>
+<script type="text/plain" id="pdfjsWorker">/*PDFJSW*/</script>
 <script>
 {
 const $=i=>document.getElementById(i);
-let items=[],outBlob=null,outUrl=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kb=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+const kb=b=>'\u2066'+(b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB')+'\u2069';
+const isPdf=f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);
+const readBytes=async f=>new Uint8Array(await f.arrayBuffer());
+const loadPdf=b=>PDFLib.PDFDocument.load(b,{ignoreEncryption:true});
+const tick=()=>new Promise(r=>setTimeout(r));
+const st=(id,t)=>{$(id).textContent=t};
+const fname=(v,d)=>{let n=(v.trim()||d).replace(/[\\/:*?"<>|]/g,'_');return /\.pdf$/i.test(n)?n:n+'.pdf'};
+const base=f=>f.name.replace(/\.pdf$/i,'');
+const toB64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(s)};
+const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const BAD='לא ניתן לקרוא את הקובץ (פגום או מוגן בסיסמה)';
 
-function render(){
-  $('list').innerHTML=items.length?items.map((it,i)=>`<li>
-    <span class="n">${i+1}</span>
-    <div><div class="nm">${esc(it.file.name)}</div>
-    ${it.err?`<div class="err">${esc(it.err)}</div>`:`<div class="meta">${it.pages==null?'קורא…':it.pages+' עמודים'} · <bdi>${kb(it.file.size)}</bdi></div>`}</div>
-    <div class="act">
-      <button data-a="up" data-i="${i}" aria-label="הזזה למעלה" ${i?'':'disabled'}>↑</button>
-      <button data-a="dn" data-i="${i}" aria-label="הזזה למטה" ${i<items.length-1?'':'disabled'}>↓</button>
-      <button data-a="rm" data-i="${i}" aria-label="הסרה">✕</button>
-    </div></li>`).join(''):'<li class="empty" style="display:block">עוד לא נבחרו קבצים. אפשר לבחור כמה בבת אחת.</li>';
-  const ok=items.filter(x=>!x.err&&x.pages!=null);
-  const pages=ok.reduce((a,x)=>a+x.pages,0);
-  $('sum').textContent=items.length?`${items.length} קבצים · ${pages} עמודים בסך הכול`:'';
-  $('go').disabled=ok.length<2||items.some(x=>x.pages==null&&!x.err);
+/* ---------- saving and sharing ---------- */
+function save(f){
+  if(window.Android)return Android.save(f.name,toB64(f.bytes));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.bytes],{type:'application/pdf'}));a.download=f.name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+function share(f){
+  if(window.Android)return Android.share(f.name,toB64(f.bytes));
+  const file=new File([f.bytes],f.name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:f.name}).catch(()=>{});
+  else save(f);
+}
+function results(el,files){
+  el.innerHTML=files.map((f,i)=>`<div><div class="nm">${esc(f.name)}</div><div class="meta">${f.pages} עמודים · ${kb(f.bytes.length)}</div>
+    <div class="row"><button data-s="${i}">שמירה למכשיר</button><button data-h="${i}">שיתוף</button></div></div>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.s?save(files[b.dataset.s]):share(files[b.dataset.h])};
+}
+async function out(doc,name){const bytes=await doc.save();return{name,bytes,pages:doc.getPageCount()}}
+
+/* ---------- pdf.js, loaded only when needed ---------- */
+let pdfjsReady=null;
+function pdfjs(){
+  return pdfjsReady||(pdfjsReady=new Promise(res=>{
+    const s=document.createElement('script');s.textContent=$('pdfjsMain').textContent;document.head.append(s);
+    pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([$('pdfjsWorker').textContent],{type:'text/javascript'}));
+    res(pdfjsLib);
+  }));
 }
 
-async function add(files){
-  resetOut();
-  for(const f of files){
-    if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;
-    const it={file:f,pages:null,bytes:null,err:null};items.push(it);render();
-    try{
-      it.bytes=await f.arrayBuffer();
-      const d=await PDFLib.PDFDocument.load(it.bytes,{ignoreEncryption:true});
-      it.pages=d.getPageCount();
-    }catch(e){it.err='לא ניתן לקרוא את הקובץ (פגום או מוגן בסיסמה)'}
-    render();
-  }
-}
-
-function resetOut(){
-  $('out').hidden=true;$('status').textContent='';
-  if(outUrl)URL.revokeObjectURL(outUrl);outUrl=null;outBlob=null;
-}
-
-$('file').addEventListener('change',e=>{add([...e.target.files]);e.target.value=''});
-const dz=$('drop');
-['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));
-['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove('drag')));
-dz.addEventListener('drop',e=>{e.preventDefault();add([...e.dataTransfer.files])});
-
-$('list').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+/* ---------- move/remove buttons shared by lists ---------- */
+const btns=(i,n,extra='')=>`<div class="act">${extra}
+  <button data-a="up" data-i="${i}" aria-label="הזזה למעלה" ${i?'':'disabled'}>↑</button>
+  <button data-a="dn" data-i="${i}" aria-label="הזזה למטה" ${i<n-1?'':'disabled'}>↓</button>`;
+function listAct(arr,e){
+  const b=e.target.closest('button');if(!b)return null;
   const i=+b.dataset.i,a=b.dataset.a;
-  if(a==='rm')items.splice(i,1);
-  else{const j=a==='up'?i-1:i+1;[items[i],items[j]]=[items[j],items[i]]}
-  resetOut();render();
-});
-$('clr').addEventListener('click',()=>{items=[];resetOut();render()});
+  if(a==='up'||a==='dn'){const j=a==='up'?i-1:i+1;[arr[i],arr[j]]=[arr[j],arr[i]]}
+  else if(a==='rm')arr.splice(i,1);
+  return{a,i};
+}
+function dropZone(input,onFiles){
+  const z=input.closest('.pick');
+  input.addEventListener('change',()=>{onFiles([...input.files]);input.value=''});
+  ['dragover','dragenter'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('drag')}));
+  ['dragleave','drop'].forEach(t=>z.addEventListener(t,()=>z.classList.remove('drag')));
+  z.addEventListener('drop',e=>{e.preventDefault();onFiles([...e.dataTransfer.files])});
+}
 
-$('go').addEventListener('click',async()=>{
-  const ok=items.filter(x=>!x.err&&x.bytes);
-  $('go').disabled=true;resetOut();
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('#tabs button')];
+function showTab(t){
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+t);
+  try{localStorage.setItem('tab',t)}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+try{const t=localStorage.getItem('tab');if(t&&$('t-'+t))showTab(t)}catch(e){}
+
+/* ---------- merge ---------- */
+let mItems=[];
+function mRender(){
+  $('mList').innerHTML=mItems.length?mItems.map((it,i)=>`<li><span class="n">${i+1}</span>
+    <div><div class="nm">${esc(it.file.name)}</div>${it.err?`<div class="err">${esc(it.err)}</div>`:`<div class="meta">${it.pages==null?'קורא…':it.pages+' עמודים'} · ${kb(it.file.size)}</div>`}</div>
+    ${btns(i,mItems.length)}<button data-a="rm" data-i="${i}" aria-label="הסרה">✕</button></div></li>`).join('')
+    :'<li class="empty">עוד לא נבחרו קבצים. אפשר לבחור כמה בבת אחת.</li>';
+  const ok=mItems.filter(x=>x.doc);
+  $('mSum').textContent=mItems.length?`${mItems.length} קבצים · ${ok.reduce((a,x)=>a+x.pages,0)} עמודים בסך הכול`:'';
+  $('mGo').disabled=ok.length<2||mItems.some(x=>x.pages==null&&!x.err);
+}
+dropZone($('mFile'),async files=>{
+  $('mRes').innerHTML='';st('mStat','');
+  for(const f of files.filter(isPdf)){
+    const it={file:f,pages:null,doc:null,err:null};mItems.push(it);mRender();
+    try{it.doc=await loadPdf(await readBytes(f));it.pages=it.doc.getPageCount()}catch(e){it.err=BAD}
+    mRender();
+  }
+});
+$('mList').addEventListener('click',e=>{if(listAct(mItems,e)){$('mRes').innerHTML='';mRender()}});
+$('mGo').addEventListener('click',async()=>{
+  const ok=mItems.filter(x=>x.doc);$('mGo').disabled=true;$('mRes').innerHTML='';
   try{
-    const out=await PDFLib.PDFDocument.create();
+    const doc=await PDFLib.PDFDocument.create();
     for(let k=0;k<ok.length;k++){
-      $('status').textContent=`ממזג קובץ ${k+1} מתוך ${ok.length}…`;
-      const src=await PDFLib.PDFDocument.load(ok[k].bytes,{ignoreEncryption:true});
-      const pages=await out.copyPages(src,src.getPageIndices());
-      pages.forEach(p=>out.addPage(p));
-      await new Promise(r=>setTimeout(r));
+      st('mStat',`ממזג קובץ ${k+1} מתוך ${ok.length}…`);
+      (await doc.copyPages(ok[k].doc,ok[k].doc.getPageIndices())).forEach(p=>doc.addPage(p));await tick();
     }
-    $('status').textContent='שומר…';
-    const bytes=await out.save();
-    outBlob=new Blob([bytes],{type:'application/pdf'});
-    outUrl=URL.createObjectURL(outBlob);
-    let nm=($('name').value.trim()||'ממוזג').replace(/[\\/:*?"<>|]/g,'_');
-    if(!/\.pdf$/i.test(nm))nm+='.pdf';
-    $('dl').href=outUrl;$('dl').download=nm;
-    const f=new File([outBlob],nm,{type:'application/pdf'});
-    $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
-    $('share').onclick=()=>navigator.share({files:[f],title:nm}).catch(()=>{});
-    if(window.Android){
-      const b64=()=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(s)};
-      $('dl').onclick=e=>{e.preventDefault();Android.save(nm,b64())};
-      $('share').hidden=false;
-      $('share').onclick=()=>Android.share(nm,b64());
+    st('mStat','שומר…');results($('mRes'),[await out(doc,fname($('mName').value,'ממוזג'))]);st('mStat','מוכן.');
+  }catch(e){st('mStat','המיזוג נכשל: '+e.message)}
+  mRender();
+});
+mRender();
+
+/* ---------- split ---------- */
+let sDoc=null,sName='';
+function parseRanges(txt,n){
+  const out=[];
+  for(const part of txt.split(/[,،;\s]+/).filter(Boolean)){
+    const m=part.match(/^(\d+)(?:[-–](\d*))?$/);
+    if(!m)throw new Error(`לא הבנתי את "${part}"`);
+    const a=+m[1],b=m[2]===undefined?a:m[2]===''?n:+m[2];
+    if(a<1||b>n||a>b)throw new Error(`הטווח ${part} לא מתאים לקובץ של ${n} עמודים`);
+    out.push([a,b]);
+  }
+  if(!out.length)throw new Error('צריך לכתוב לפחות טווח אחד');
+  return out;
+}
+dropZone($('sFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  $('sRes').innerHTML='';st('sStat','');sDoc=null;
+  try{sDoc=await loadPdf(await readBytes(f));sName=base(f);$('sInfo').textContent=`${f.name} · ${sDoc.getPageCount()} עמודים`}
+  catch(e){$('sInfo').textContent=BAD}
+  $('sGo').disabled=!sDoc;
+});
+$('sRanges').addEventListener('focus',()=>{$('sByRange').checked=true});
+$('sGo').addEventListener('click',async()=>{
+  const n=sDoc.getPageCount();$('sRes').innerHTML='';
+  let ranges;
+  try{ranges=$('sEach').checked?Array.from({length:n},(_,i)=>[i+1,i+1]):parseRanges($('sRanges').value,n)}
+  catch(e){st('sStat',e.message);return}
+  $('sGo').disabled=true;
+  try{
+    const files=[];
+    for(let k=0;k<ranges.length;k++){
+      const [a,b]=ranges[k];st('sStat',`יוצר קובץ ${k+1} מתוך ${ranges.length}…`);
+      const doc=await PDFLib.PDFDocument.create();
+      (await doc.copyPages(sDoc,Array.from({length:b-a+1},(_,i)=>a-1+i))).forEach(p=>doc.addPage(p));
+      files.push(await out(doc,`${sName}_${a===b?a:a+'-'+b}.pdf`));await tick();
     }
-    $('out').hidden=false;
-    $('status').textContent=`מוכן: ${out.getPageCount()} עמודים, ${kb(outBlob.size)}`.replace(/(\d\S* [KM]B)/,'\u2066$1\u2069');
-  }catch(e){$('status').textContent='המיזוג נכשל: '+e.message}
-  render();
+    results($('sRes'),files);st('sStat',`מוכן: ${files.length} קבצים.`);
+  }catch(e){st('sStat','הפיצול נכשל: '+e.message)}
+  $('sGo').disabled=false;
 });
 
+/* ---------- edit pages ---------- */
+let eDoc=null,eBytes=null,ePages=[],eRun=0;
+function eRender(){
+  $('eList').innerHTML=ePages.length?ePages.map((p,i)=>`<li class="${p.del?'off':''}">
+    <div class="th"><img id="eth${p.i}" alt="" ${p.src?`src="${p.src}"`:''} style="transform:rotate(${p.rot}deg)"></div>
+    <div><div class="nm">עמוד ${p.i+1}</div>${p.del?'<div class="err">יימחק</div>':p.rot?`<div class="meta">סיבוב ${p.rot}°</div>`:''}</div>
+    ${btns(i,ePages.length,`<button data-a="rot" data-i="${i}" aria-label="סיבוב">↻</button>`)}
+    <button data-a="del" data-i="${i}" aria-label="${p.del?'שחזור':'מחיקה'}">${p.del?'↩':'✕'}</button></div></li>`).join('')
+    :'<li class="empty">בחרו קובץ כדי לראות את העמודים שלו.</li>';
+  const keep=ePages.filter(p=>!p.del).length;
+  $('eSum').textContent=ePages.length?`${keep} מתוך ${ePages.length} עמודים יישמרו`:'';
+  $('eGo').disabled=!keep;
+}
+async function eThumbs(run){
+  try{
+    const lib=await pdfjs();const d=await lib.getDocument({data:eBytes.slice()}).promise;
+    for(const p of [...ePages]){
+      if(run!==eRun)return;
+      const pg=await d.getPage(p.i+1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:112/Math.max(v0.width,v0.height)});
+      const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+      await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+      p.src=c.toDataURL('image/jpeg',.7);const img=$('eth'+p.i);if(img)img.src=p.src;
+    }
+  }catch(e){}
+}
+dropZone($('eFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  $('eRes').innerHTML='';st('eStat','');ePages=[];eDoc=null;eRun++;
+  try{
+    eBytes=await readBytes(f);eDoc=await loadPdf(eBytes);
+    ePages=eDoc.getPages().map((p,i)=>({i,rot:0,del:false,orig:p.getRotation().angle,src:''}));
+    $('eName').value=base(f)+'_ערוך';
+  }catch(e){st('eStat',BAD)}
+  eRender();if(eDoc)eThumbs(eRun);
+});
+$('eList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const p=ePages[+b.dataset.i];
+  if(b.dataset.a==='rot')p.rot=(p.rot+90)%360;
+  else if(b.dataset.a==='del')p.del=!p.del;
+  else listAct(ePages,e);
+  $('eRes').innerHTML='';eRender();
+});
+$('eGo').addEventListener('click',async()=>{
+  $('eGo').disabled=true;st('eStat','שומר…');
+  try{
+    const keep=ePages.filter(p=>!p.del),doc=await PDFLib.PDFDocument.create();
+    (await doc.copyPages(eDoc,keep.map(p=>p.i))).forEach((pg,k)=>{pg.setRotation(PDFLib.degrees((keep[k].orig+keep[k].rot)%360));doc.addPage(pg)});
+    results($('eRes'),[await out(doc,fname($('eName').value,'ערוך'))]);st('eStat','מוכן.');
+  }catch(e){st('eStat','השמירה נכשלה: '+e.message)}
+  eRender();
+});
+eRender();
+
+/* ---------- images to PDF ---------- */
+let iItems=[];
+function iRender(){
+  $('iList').innerHTML=iItems.length?iItems.map((it,i)=>`<li><div class="th"><img src="${it.url}" alt=""></div>
+    <div><div class="nm">${esc(it.file.name)}</div><div class="meta">${kb(it.file.size)}</div></div>
+    ${btns(i,iItems.length)}<button data-a="rm" data-i="${i}" aria-label="הסרה">✕</button></div></li>`).join('')
+    :'<li class="empty">עוד לא נבחרו תמונות. אפשר לבחור כמה בבת אחת.</li>';
+  $('iGo').disabled=!iItems.length;
+}
+dropZone($('iFile'),files=>{
+  $('iRes').innerHTML='';st('iStat','');
+  files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(f.name)).forEach(f=>iItems.push({file:f,url:URL.createObjectURL(f)}));
+  iRender();
+});
+$('iList').addEventListener('click',e=>{const r=listAct(iItems,e);if(r){$('iRes').innerHTML='';iRender()}});
+async function toJpeg(url){
+  const img=new Image();img.src=url;await img.decode();
+  let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,2400/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+  return{bytes:new Uint8Array(await blob.arrayBuffer()),w,h};
+}
+$('iGo').addEventListener('click',async()=>{
+  $('iGo').disabled=true;$('iRes').innerHTML='';
+  const doc=await PDFLib.PDFDocument.create(),a4=$('iSize').value==='a4',bad=[];
+  for(let k=0;k<iItems.length;k++){
+    st('iStat',`מוסיף תמונה ${k+1} מתוך ${iItems.length}…`);
+    try{
+      const j=await toJpeg(iItems[k].url),im=await doc.embedJpg(j.bytes);
+      let pw,ph;
+      if(a4){[pw,ph]=j.w>j.h?[842,595]:[595,842]}else{pw=j.w*.75;ph=j.h*.75}
+      const s=a4?Math.min((pw-48)/j.w,(ph-48)/j.h):.75,w=j.w*s,h=j.h*s;
+      doc.addPage([pw,ph]).drawImage(im,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+    }catch(e){bad.push(iItems[k].file.name)}
+    await tick();
+  }
+  if(!doc.getPageCount()){st('iStat','לא הצלחתי לקרוא אף תמונה.');iRender();return}
+  results($('iRes'),[await out(doc,fname($('iName').value,'תמונות'))]);
+  st('iStat',bad.length?`מוכן. לא הצלחתי לקרוא את: ${bad.join(', ')}`:'מוכן.');
+  iRender();
+});
+iRender();
+
+/* ---------- translate (Android app only) ---------- */
+const LANGS=[['he','עברית'],['en','אנגלית'],['ar','ערבית'],['ru','רוסית'],['fr','צרפתית'],['es','ספרדית'],['de','גרמנית'],['it','איטלקית'],['pt','פורטוגזית'],['uk','אוקראינית'],['tr','טורקית'],['pl','פולנית'],['ro','רומנית'],['hu','הונגרית'],['nl','הולנדית'],['fa','פרסית'],['hi','הינדית'],['zh','סינית'],['ja','יפנית'],['ko','קוריאנית']];
+const opts=l=>l.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+$('trSrc').innerHTML='<option value="auto">זיהוי אוטומטי</option>'+opts(LANGS);
+$('trTgt').innerHTML=opts(LANGS);
+try{$('trTgt').value=localStorage.getItem('trTgt')||'he'}catch(e){}
+$('trTgt').addEventListener('change',()=>{try{localStorage.setItem('trTgt',$('trTgt').value)}catch(e){}});
+let trBytes=null;
+if(!window.Android)$('trNote').hidden=false;
+async function extractText(bytes,onp){
+  const lib=await pdfjs(),d=await lib.getDocument({data:bytes.slice()}).promise,pages=[];
+  for(let i=1;i<=d.numPages;i++){
+    onp(i,d.numPages);
+    const tc=await (await d.getPage(i)).getTextContent(),lines=[];
+    let cur='',cy=null,ch=10;
+    const flush=()=>{if(cur.trim())lines.push({t:cur.replace(/\s+/g,' ').trim(),y:cy,h:ch});cur='';cy=null};
+    for(const it of tc.items){
+      if(typeof it.str!=='string')continue;
+      const y=it.transform[5],h=Math.hypot(it.transform[2],it.transform[3])||10;
+      if(cy!==null&&Math.abs(y-cy)>h*.6)flush();
+      if(cy===null){cy=y;ch=h}
+      cur+=it.str;if(it.hasEOL)flush();
+    }
+    flush();
+    const paras=[];let p=null,prev=null;
+    for(const l of lines){
+      if(p&&Math.abs(prev.y-l.y)<=Math.max(prev.h,l.h)*1.8)p.push(l.t);else paras.push(p=[l.t]);
+      prev=l;
+    }
+    pages.push(paras.map(a=>a.join(' ')));
+  }
+  return pages;
+}
+dropZone($('trFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  $('trRes').innerHTML='';st('trStat','');trBytes=null;
+  try{const d=await loadPdf(await readBytes(f));trBytes=await readBytes(f);$('trInfo').textContent=`${f.name} · ${d.getPageCount()} עמודים`;$('trName').value=base(f)+'_מתורגם'}
+  catch(e){$('trInfo').textContent=BAD}
+  $('trGo').disabled=!trBytes||!window.Android;
+});
+window.trProgress=(phase,d,t)=>st('trStat',{detect:'מזהה את שפת המקור…',model:'מוריד את חבילת השפה (רק בפעם הראשונה, צריך אינטרנט)…',pdf:'יוצר את הקובץ…'}[phase]||`מתרגם… ${d} מתוך ${t} פסקאות`);
+$('trGo').addEventListener('click',async()=>{
+  if(!window.Android||!trBytes)return;
+  const src=$('trSrc').value,tgt=$('trTgt').value;
+  if(src===tgt){st('trStat','שפת המקור ושפת היעד זהות.');return}
+  $('trGo').disabled=true;$('trRes').innerHTML='';
+  try{
+    const pages=await extractText(trBytes,(i,n)=>st('trStat',`קורא עמוד ${i} מתוך ${n}…`));
+    if(!pages.some(p=>p.length))throw new Error('לא נמצא טקסט בקובץ. ייתכן שזה קובץ סרוק (צילום של דף), ואותו אי אפשר לתרגם.');
+    const b64=await new Promise((ok,no)=>{
+      window.trDone=(good,data)=>good?ok(data):no(new Error(data));
+      Android.translate(JSON.stringify({pages,src,tgt}));
+    });
+    const bytes=fromB64(b64),d=await loadPdf(bytes);
+    results($('trRes'),[{name:fname($('trName').value,'מתורגם'),bytes,pages:d.getPageCount()}]);st('trStat','מוכן.');
+  }catch(e){st('trStat',e.message)}
+  $('trGo').disabled=false;
+});
+
+/* ---------- install button and offline support (web version) ---------- */
 let ip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!ip)return;ip.prompt();await ip.userChoice.catch(()=>{});ip=null;$('inst').hidden=true});
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
-render();
 if(!window.Android&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

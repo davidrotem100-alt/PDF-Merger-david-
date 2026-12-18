@@ -15,6 +15,7 @@ import android.widget.Toast;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final int PICK = 1, SAVE = 2;
@@ -49,7 +50,7 @@ public class MainActivity extends Activity {
 
     private void toast(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
 
-    class Bridge {
+    class Bridge extends TranslateBridge {
         @JavascriptInterface public void save(String name, String b64) {
             pending = Base64.decode(b64, Base64.DEFAULT);
             runOnUiThread(() -> {
@@ -79,6 +80,24 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 runOnUiThread(() -> toast("השיתוף נכשל"));
             }
+        }
+    }
+
+    private void js(String code) { runOnUiThread(() -> web.evaluateJavascript(code, null)); }
+
+    class TranslateBridge {
+        @JavascriptInterface public void translate(String json) {
+            new Thread(() -> {
+                try {
+                    byte[] pdf = Translate.run(json, (phase, done, total) ->
+                            js("trProgress(" + JSONObject.quote(phase) + "," + done + "," + total + ")"));
+                    js("trDone(true," + JSONObject.quote(Base64.encodeToString(pdf, Base64.NO_WRAP)) + ")");
+                } catch (Translate.UserError e) {
+                    js("trDone(false," + JSONObject.quote(e.getMessage()) + ")");
+                } catch (Throwable e) {
+                    js("trDone(false," + JSONObject.quote("התרגום נכשל: " + e) + ")");
+                }
+            }).start();
         }
     }
 
