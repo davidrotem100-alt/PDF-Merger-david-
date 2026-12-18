@@ -158,6 +158,12 @@ $('go').addEventListener('click',async()=>{
     const f=new File([outBlob],nm,{type:'application/pdf'});
     $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
     $('share').onclick=()=>navigator.share({files:[f],title:nm}).catch(()=>{});
+    if(window.Android){
+      const b64=()=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(s)};
+      $('dl').onclick=e=>{e.preventDefault();Android.save(nm,b64())};
+      $('share').hidden=false;
+      $('share').onclick=()=>Android.share(nm,b64());
+    }
     $('out').hidden=false;
     $('status').textContent=`מוכן: ${out.getPageCount()} עמודים, ${kb(outBlob.size)}`.replace(/(\d\S* [KM]B)/,'\u2066$1\u2069');
   }catch(e){$('status').textContent='המיזוג נכשל: '+e.message}
@@ -169,7 +175,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hid
 $('inst').addEventListener('click',async()=>{if(!ip)return;ip.prompt();await ip.userChoice.catch(()=>{});ip=null;$('inst').hidden=true});
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!window.Android&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
