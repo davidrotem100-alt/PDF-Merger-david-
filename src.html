@@ -39,12 +39,13 @@ input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--l
 .row button,.row a{flex:1 1 140px;min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid var(--red);border-radius:12px;background:transparent;color:var(--red);font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 #status{min-height:24px;margin-top:10px;font-size:15px}
 button:focus-visible,.pick:focus-within,a:focus-visible,input:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
+#inst{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--red);font-size:16px;font-weight:800;cursor:pointer}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px}
 .clear{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
-<header><h1>מיזוג PDF</h1><p>הכול קורה על המכשיר, בלי אינטרנט ובלי העלאה לשרת</p></header>
+<header><h1>מיזוג PDF</h1><p>הכול קורה על המכשיר, בלי אינטרנט ובלי העלאה לשרת</p><button id="inst" hidden>התקנת האפליקציה בטלפון</button></header>
 <main>
   <label class="pick" id="drop">＋ בחירת קובצי PDF<input type="file" id="file" accept="application/pdf,.pdf" multiple></label>
   <ul id="list"></ul>
@@ -145,6 +146,10 @@ $('go').addEventListener('click',async()=>{
   render();
 });
 
+let ip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!ip)return;ip.prompt();await ip.userChoice.catch(()=>{});ip=null;$('inst').hidden=true});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
 render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
