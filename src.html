@@ -114,6 +114,50 @@ input[type=text]{width:100%;font:inherit;font-size:16px;min-height:52px;padding:
 .res.many .btns{margin-top:10px}
 
 button:focus-visible,input:focus-visible,.pick:focus-within,.seg label:focus-within{outline:3px solid #2a7fff;outline-offset:2px}
+/* pages (read + sign) */
+.pages{display:grid;gap:14px;margin-top:16px}
+.pg{position:relative;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;width:100%}
+.pg>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;pointer-events:none}
+.pg .no{position:absolute;bottom:6px;inset-inline-start:8px;font-size:12px;color:#888;background:rgba(255,255,255,.85);padding:0 6px;border-radius:6px;z-index:3;pointer-events:none}
+.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;text-align:initial;-webkit-text-size-adjust:none;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:2}
+.textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.textLayer ::selection{background:rgba(228,0,43,.3)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tools button{flex:1 1 140px;min-height:48px;border:0;border-radius:14px;background:var(--surf);box-shadow:var(--shadow);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tools button:active{background:var(--tint);color:var(--red)}
+.srch{display:flex;gap:8px;margin-top:14px}
+.srch input{flex:1}
+.srch button{flex:none;width:52px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
+.hits{display:grid;gap:6px;margin-top:10px}
+.hits button{text-align:start;border:0;border-radius:12px;background:var(--surf);padding:10px 12px;font-size:14px;cursor:pointer;line-height:1.4}
+.hits b{color:var(--red)}
+.toast{position:fixed;inset-inline:0;bottom:110px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;z-index:9;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.layer{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.ob{position:absolute;touch-action:none;cursor:move}
+.ob img{width:100%;height:100%;display:block;pointer-events:none}
+.ob.white{background:#fff}
+.ob.sel{outline:2px dashed var(--red);outline-offset:2px}
+.ob.white.sel{outline-style:solid;box-shadow:0 0 0 1px #fff}
+.ob .rz,.ob .del{display:none;position:absolute;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ob.sel .rz,.ob.sel .del{display:grid}
+.ob .rz{bottom:-15px;left:-15px;cursor:nwse-resize;touch-action:none}
+.ob .del{top:-15px;right:-15px}
+.toolbar{position:sticky;top:64px;z-index:3;display:flex;gap:6px;padding:8px 0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.toolbar button{flex:1;min-height:52px;border:0;border-radius:14px;background:var(--surf);box-shadow:var(--shadow);font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.toolbar button:active{background:var(--tint);color:var(--red)}
+dialog{border:0;border-radius:24px;padding:20px;background:var(--surf);color:var(--ink);width:min(92vw,520px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 12px;font-size:20px}
+dialog textarea{width:100%;min-height:96px;font:inherit;font-size:17px;padding:12px;border:0;border-radius:14px;background:var(--surf2);color:var(--ink);resize:vertical}
+.dbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.dbtn button{min-height:50px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid var(--line);background:transparent}
+.dbtn .ok{border:0;background:var(--red);color:#fff}
+#sigPad{width:100%;height:200px;border-radius:14px;background:#fff;touch-action:none;display:block;border:1px solid var(--line)}
+.sw{display:flex;gap:8px;margin-top:12px}
+.sw label{position:relative;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.sw input{position:absolute;opacity:0}
+.sw label:has(input:checked){box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--ink)}
 [hidden]{display:none!important}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
@@ -137,6 +181,11 @@ button:focus-visible,input:focus-visible,.pick:focus-within,.seg label:focus-wit
   <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 2-3 4-3 2 2 5 2M3 21h18"/><path d="m15 3 3 3-6 6H9V9z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="1"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
 </svg>
 
@@ -145,7 +194,7 @@ button:focus-visible,input:focus-visible,.pick:focus-within,.seg label:focus-wit
   <div class="wrap">
     <div class="brand"><div class="logo"><svg width="26" height="26"><use href="#i-doc"/></svg></div></div>
     <h1 style="margin-top:18px">כלי PDF</h1>
-    <p class="sub">ממזגים, מפצלים, עורכים ויוצרים קובצי PDF, ישר מהטלפון.</p>
+    <p class="sub">ממזגים, מפצלים, עורכים, חותמים ומעתיקים טקסט מקובצי PDF, ישר מהטלפון.</p>
     <div class="chip"><i></i>עובד בלי אינטרנט · הקבצים לא יוצאים מהמכשיר</div>
     <div class="tiles">
       <button class="tile big" data-go="merge">
@@ -161,9 +210,17 @@ button:focus-visible,input:focus-visible,.pick:focus-within,.seg label:focus-wit
         <span class="ic"><svg width="26" height="26"><use href="#i-edit"/></svg></span>
         <span><h3>עריכת עמודים</h3><p>סיבוב, מחיקה וסידור</p></span>
       </button>
-      <button class="tile" data-go="img" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:0">
+      <button class="tile" data-go="img">
         <span class="ic"><svg width="26" height="26"><use href="#i-img"/></svg></span>
         <span><h3>תמונות ל-PDF</h3><p>צילומי מסמכים לקובץ אחד</p></span>
+      </button>
+      <button class="tile" data-go="read">
+        <span class="ic"><svg width="26" height="26"><use href="#i-text"/></svg></span>
+        <span><h3>קריאה והעתקה</h3><p>סימון, חיפוש והעתקת טקסט</p></span>
+      </button>
+      <button class="tile" data-go="sign" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:0">
+        <span class="ic"><svg width="26" height="26"><use href="#i-sign"/></svg></span>
+        <span><h3>טקסט וחתימה</h3><p>הוספה והחלפה של טקסט, וחתימה באצבע</p></span>
         <svg class="go-ar" width="22" height="22"><use href="#i-next"/></svg>
       </button>
     </div>
@@ -232,6 +289,61 @@ button:focus-visible,input:focus-visible,.pick:focus-within,.seg label:focus-wit
   <div class="bar"><div class="wrap"><div class="prog" id="iProg"><i></i></div><div class="status" id="iStat" role="status"></div><button class="cta" id="iGo" disabled>יצירת PDF</button></div></div>
 </section>
 
+<!-- read and copy -->
+<section class="view" id="v-read" hidden>
+  <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>קריאה והעתקה</h2></div></div>
+  <div class="wrap">
+    <p class="lead">לחיצה ארוכה על מילה מסמנת אותה. גוררים את הידיות כדי לסמן עוד, ובוחרים "העתקה".</p>
+    <label class="pick" id="rPick"><span class="ic"><svg width="28" height="28"><use href="#i-plus"/></svg></span><b>בחירת קובץ PDF</b><span>קובץ אחד</span><input type="file" id="rFile" accept="application/pdf,.pdf"></label>
+    <div id="rTools" hidden>
+      <div class="tools"><button id="rCopy"><svg width="20" height="20"><use href="#i-copy"/></svg>העתקת כל הטקסט</button><button id="rShare"><svg width="20" height="20"><use href="#i-share"/></svg>שיתוף הטקסט</button></div>
+      <form class="srch" id="rSearch"><input type="text" id="rQ" placeholder="חיפוש בקובץ" aria-label="חיפוש בקובץ" enterkeyhint="search"><button aria-label="חיפוש"><svg width="20" height="20"><use href="#i-search"/></svg></button></form>
+      <div class="hits" id="rHits"></div>
+    </div>
+    <p class="sum" id="rStat" role="status"></p>
+    <div class="pages" id="rPages"></div>
+  </div>
+</section>
+
+<!-- text and signature -->
+<section class="view" id="v-sign" hidden>
+  <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>טקסט וחתימה</h2></div></div>
+  <div class="wrap">
+    <p class="lead">מוסיפים טקסט או חתימה, ומכסים בלבן טקסט שרוצים להחליף. גוררים כדי להזיז, ומשנים גודל בעיגול שבפינה.</p>
+    <label class="pick" id="gPick"><span class="ic"><svg width="28" height="28"><use href="#i-plus"/></svg></span><b>בחירת קובץ PDF</b><span>קובץ אחד</span><input type="file" id="gFile" accept="application/pdf,.pdf"></label>
+    <div class="toolbar" id="gTools" hidden>
+      <button id="gAddText"><svg width="20" height="20"><use href="#i-text"/></svg>טקסט</button>
+      <button id="gAddWhite"><svg width="20" height="20"><use href="#i-box"/></svg>כיסוי בלבן</button>
+      <button id="gAddSign"><svg width="20" height="20"><use href="#i-sign"/></svg>חתימה</button>
+    </div>
+    <div class="pages" id="gPages"></div>
+    <div class="field" id="gNameF" hidden><label for="gName">שם הקובץ החדש</label><input type="text" id="gName" value="חתום"></div>
+    <div class="res" id="gRes"></div>
+  </div>
+  <div class="bar"><div class="wrap"><div class="prog" id="gProg"><i></i></div><div class="status" id="gStat" role="status"></div><button class="cta" id="gGo" disabled>שמירת הקובץ</button></div></div>
+</section>
+
+<dialog id="dlgText">
+  <h3>הוספת טקסט</h3>
+  <textarea id="tIn" placeholder="כותבים כאן…" aria-label="הטקסט"></textarea>
+  <div class="field"><span class="legend">צבע</span>
+    <div class="sw">
+      <label style="background:#111"><input type="radio" name="tCol" value="#111111" checked aria-label="שחור"></label>
+      <label style="background:#1a4fd6"><input type="radio" name="tCol" value="#1a4fd6" aria-label="כחול"></label>
+      <label style="background:#e4002b"><input type="radio" name="tCol" value="#e4002b" aria-label="אדום"></label>
+    </div>
+  </div>
+  <div class="dbtn"><button type="button" id="tCancel">ביטול</button><button type="button" class="ok" id="tOk">הוספה</button></div>
+</dialog>
+<dialog id="dlgSign">
+  <h3>חתימה</h3>
+  <canvas id="sigPad"></canvas>
+  <p class="hint">חותמים עם האצבע בתוך המסגרת.</p>
+  <div class="dbtn"><button type="button" id="sClear">ניקוי</button><button type="button" class="ok" id="sOk">הוספה</button></div>
+  <div class="dbtn" style="grid-template-columns:1fr;margin-top:8px"><button type="button" id="sCancel">ביטול</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <script>/*PDFLIB*/</script>
 <script type="text/plain" id="pdfjsMain">/*PDFJS*/</script>
 <script type="text/plain" id="pdfjsWorker">/*PDFJSW*/</script>
@@ -255,7 +367,7 @@ const st=(k,t)=>{$(k+'Stat').textContent=t};
 const prog=(k,f)=>{const p=$(k+'Prog');p.classList.toggle('on',f!=null);p.firstChild.style.width=((f||0)*100)+'%'};
 
 /* ---------- navigation (hash, so the phone's back button works) ---------- */
-const VIEWS=['merge','split','edit','img'];
+const VIEWS=['merge','split','edit','img','read','sign'];
 function route(){
   const v=location.hash.slice(1);
   const on=VIEWS.includes(v)?v:'';
@@ -499,6 +611,231 @@ $('iGo').addEventListener('click',async()=>{
   iRender();
 });
 iRender();
+
+/* ---------- shared: page rendering, toast, clipboard ---------- */
+let toastT=0;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+async function copyText(t){
+  if(window.Android&&Android.copy){Android.copy(t);return true}
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;
+}
+function shareText(t){
+  if(window.Android&&Android.shareText)return Android.shareText(t);
+  if(navigator.share)return navigator.share({text:t}).catch(()=>{});
+  copyText(t).then(ok=>toast(ok?'הטקסט הועתק':'לא הצלחתי להעתיק'));
+}
+/* Lays out one placeholder per page and renders each page as an image when it comes near the screen.
+   onPage(div,page,viewport) runs after a page is drawn. */
+async function pageList(host,bytes,onPage,statusEl){
+  const lib=await pdfjs(),d=await lib.getDocument({data:bytes.slice()}).promise,info=[];
+  host.innerHTML='';
+  for(let i=1;i<=d.numPages;i++){
+    const pg=await d.getPage(i),vp=pg.getViewport({scale:1});
+    const div=document.createElement('div');div.className='pg';div.style.aspectRatio=vp.width+'/'+vp.height;div.dataset.n=i;
+    div.innerHTML=`<span class="no">${i}</span>`;host.append(div);info.push({div,pg,vp1:vp,done:false});
+  }
+  const draw=async it=>{
+    if(it.done)return;it.done=true;
+    const w=it.div.clientWidth||360,css=w/it.vp1.width,dpr=Math.min(2.5,window.devicePixelRatio||1);
+    const vp=it.pg.getViewport({scale:css*dpr}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await it.pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    const img=new Image();img.alt='';img.src=c.toDataURL('image/jpeg',.85);c.width=c.height=0;
+    it.div.prepend(img);
+    if(onPage)await onPage(it.div,it.pg,it.pg.getViewport({scale:css}));
+  };
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);draw(info[+e.target.dataset.n-1]).catch(()=>{})}}),{rootMargin:'900px 0px'});
+  info.forEach(it=>io.observe(it.div));
+  return{doc:d,info,io,drawAll:()=>Promise.all(info.map(draw))};
+}
+function pageTexts(tc){
+  const lines=[];let cur='',cy=null,ch=10;
+  const flush=()=>{if(cur.trim())lines.push({t:cur.replace(/\s+/g,' ').trim(),y:cy,h:ch});cur='';cy=null};
+  for(const it of tc.items){
+    if(typeof it.str!=='string')continue;
+    const y=it.transform[5],h=Math.hypot(it.transform[2],it.transform[3])||10;
+    if(cy!==null&&Math.abs(y-cy)>h*.6)flush();
+    if(cy===null){cy=y;ch=h}
+    cur+=it.str;if(it.hasEOL)flush();
+  }
+  flush();
+  const paras=[];let p=null,prev=null;
+  for(const l of lines){if(p&&Math.abs(prev.y-l.y)<=Math.max(prev.h,l.h)*1.8)p.push(l.t);else paras.push(p=[l.t]);prev=l}
+  return paras.map(a=>a.join(' ')).join('\n\n');
+}
+
+/* ---------- read and copy ---------- */
+let rDoc=null,rTexts=[],rView=null;
+picker($('rFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  $('rTools').hidden=true;$('rHits').innerHTML='';$('rPages').innerHTML='';rTexts=[];
+  if(rView)rView.io.disconnect();
+  $('rStat').textContent='פותח…';
+  try{
+    const bytes=await readBytes(f);
+    rView=await pageList($('rPages'),bytes,async(div,pg,vp)=>{
+      const tl=document.createElement('div');tl.className='textLayer';tl.style.setProperty('--scale-factor',vp.scale);div.append(tl);
+      const tc=await pg.getTextContent();
+      await pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise;
+    });
+    rDoc=rView.doc;
+    for(let i=1;i<=rDoc.numPages;i++)rTexts.push(pageTexts(await (await rDoc.getPage(i)).getTextContent()));
+    const has=rTexts.some(t=>t.trim());
+    $('rStat').textContent=`${f.name} · ${rDoc.numPages} עמודים`+(has?'':' · לא נמצא טקסט בקובץ. ייתכן שזה קובץ סרוק (צילום של דף).');
+    $('rTools').hidden=!has;
+    compact('rPick',true,'החלפת קובץ');
+  }catch(e){$('rStat').textContent=BAD}
+});
+const allText=()=>rTexts.map((t,i)=>rTexts.length>1?`— עמוד ${i+1} —\n${t}`:t).join('\n\n').trim();
+$('rCopy').addEventListener('click',async()=>toast(await copyText(allText())?'כל הטקסט הועתק':'לא הצלחתי להעתיק'));
+$('rShare').addEventListener('click',()=>shareText(allText()));
+$('rSearch').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('rQ').value.trim();if(!q){$('rHits').innerHTML='';return}
+  const ql=q.toLowerCase(),hits=[];
+  rTexts.forEach((t,i)=>{
+    const flat=t.replace(/\s+/g,' '),low=flat.toLowerCase();let at=low.indexOf(ql),n=0;
+    while(at>=0&&n<3){hits.push({p:i+1,a:flat.slice(Math.max(0,at-30),at),m:flat.substr(at,q.length),b:flat.substr(at+q.length,30)});at=low.indexOf(ql,at+ql.length);n++}
+  });
+  $('rHits').innerHTML=hits.length?hits.slice(0,30).map(h=>`<button data-p="${h.p}">עמוד ${h.p}: …${esc(h.a)}<b>${esc(h.m)}</b>${esc(h.b)}…</button>`).join('')
+    :'<p class="hint">לא נמצא בקובץ.</p>';
+});
+$('rHits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('rPages').children[b.dataset.p-1].scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---------- text and signature ---------- */
+let gBytes=null,gView=null,gObjs=[],gSel=null,gId=0;
+const RTL=/[\u0590-\u05FF\u0600-\u06FF]/;
+function textImage(text,color){
+  const lines=text.split('\n'),fs=72,lh=fs*1.25,pad=12,c=document.createElement('canvas'),x=c.getContext('2d');
+  const font=`600 ${fs}px Heebo, system-ui, sans-serif`;x.font=font;
+  const w=Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width),1))+pad*2;
+  c.width=w;c.height=Math.ceil(lines.length*lh+pad*2);
+  x.font=font;x.fillStyle=color;x.textBaseline='middle';
+  lines.forEach((l,i)=>{const rtl=RTL.test(l);x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';x.fillText(l,rtl?w-pad:pad,pad+lh*i+lh/2)});
+  return c;
+}
+function trimCanvas(c){
+  const x=c.getContext('2d'),{width:w,height:h}=c,d=x.getImageData(0,0,w,h).data;let a=w,b=h,r=-1,t=-1;
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>10){if(i<a)a=i;if(i>r)r=i;if(y<b)b=y;if(y>t)t=y}
+  if(r<0)return null;
+  const o=document.createElement('canvas'),p=8;o.width=r-a+1+p*2;o.height=t-b+1+p*2;o.getContext('2d').drawImage(c,a-p,b-p,o.width,o.height,0,0,o.width,o.height);return o;
+}
+function gRender(){
+  document.querySelectorAll('#gPages .layer').forEach(l=>{
+    const n=+l.parentElement.dataset.n;
+    l.innerHTML=gObjs.filter(o=>o.page===n).map(o=>`<div class="ob ${o.type==='white'?'white':''} ${o.id===gSel?'sel':''}" data-id="${o.id}"
+      style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${o.h*100}%">${o.src?`<img src="${o.src}" alt="">`:''}
+      <button class="del" data-del="${o.id}" aria-label="מחיקה">${ico('x',14)}</button><span class="rz" aria-hidden="true"></span></div>`).join('');
+  });
+  $('gGo').disabled=!gObjs.length;
+}
+/* the page whose middle is closest to the middle of the screen */
+function currentPage(){
+  let best=1,bd=1e9;
+  document.querySelectorAll('#gPages .pg').forEach(p=>{const r=p.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=+p.dataset.n}});
+  return best;
+}
+function addObj(o){
+  const page=currentPage(),pg=$('gPages').children[page-1],ar=pg.clientWidth/pg.clientHeight;
+  if(o.aspect){o.w=Math.min(.7,o.wFrac||.5);o.h=o.w*ar/o.aspect;if(o.h>.4){o.h=.4;o.w=o.h*o.aspect/ar}}
+  Object.assign(o,{id:++gId,page,x:(1-o.w)/2,y:Math.max(0,(1-o.h)/2)});
+  gObjs.push(o);gSel=o.id;gRender();$('gRes').innerHTML='';
+}
+picker($('gFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  gObjs=[];gSel=null;$('gRes').innerHTML='';st('g','פותח…');
+  if(gView)gView.io.disconnect();
+  try{
+    gBytes=await readBytes(f);await loadPdf(gBytes);
+    gView=await pageList($('gPages'),gBytes,async div=>{if(!div.querySelector('.layer')){const l=document.createElement('div');l.className='layer';div.append(l)}gRender()});
+    $('gPages').querySelectorAll('.pg').forEach(div=>{const l=document.createElement('div');l.className='layer';div.append(l)});
+    $('gTools').hidden=false;$('gNameF').hidden=false;$('gName').value=base(f)+'_חתום';
+    compact('gPick',true,'החלפת קובץ');st('g',`${gView.doc.numPages} עמודים. בוחרים כלי למעלה.`);
+  }catch(e){st('g',BAD);$('gTools').hidden=true}
+  gRender();
+});
+/* text */
+$('gAddText').addEventListener('click',()=>{$('tIn').value='';$('dlgText').showModal();setTimeout(()=>$('tIn').focus(),50)});
+$('tCancel').addEventListener('click',()=>$('dlgText').close());
+$('tOk').addEventListener('click',()=>{
+  const t=$('tIn').value.replace(/\s+$/,'');if(!t.trim()){$('dlgText').close();return}
+  const col=document.querySelector('[name=tCol]:checked').value,c=textImage(t,col);
+  const longest=Math.max(...t.split('\n').map(l=>l.length));
+  addObj({type:'text',src:c.toDataURL('image/png'),aspect:c.width/c.height,wFrac:Math.min(.85,.06+longest*.022)});
+  $('dlgText').close();
+});
+/* white box */
+$('gAddWhite').addEventListener('click',()=>addObj({type:'white',w:.4,h:.05}));
+/* signature */
+const pad=$('sigPad');let sigCtx=null,sigDrawn=false;
+function sigReset(){const r=pad.getBoundingClientRect(),dpr=Math.min(3,devicePixelRatio||1);pad.width=r.width*dpr;pad.height=r.height*dpr;sigCtx=pad.getContext('2d');sigCtx.scale(dpr,dpr);sigCtx.lineWidth=2.6;sigCtx.lineCap=sigCtx.lineJoin='round';sigCtx.strokeStyle='#0b2a8a';sigDrawn=false}
+$('gAddSign').addEventListener('click',()=>{$('dlgSign').showModal();requestAnimationFrame(sigReset)});
+let sigLast=null;
+pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);const r=pad.getBoundingClientRect();sigLast=[e.clientX-r.left,e.clientY-r.top];sigCtx.beginPath();sigCtx.arc(sigLast[0],sigLast[1],1.2,0,7);sigCtx.fillStyle=sigCtx.strokeStyle;sigCtx.fill();sigDrawn=true});
+pad.addEventListener('pointermove',e=>{if(!sigLast)return;const r=pad.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];sigCtx.beginPath();sigCtx.moveTo(...sigLast);sigCtx.lineTo(...p);sigCtx.stroke();sigLast=p});
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{sigLast=null}));
+$('sClear').addEventListener('click',sigReset);
+$('sCancel').addEventListener('click',()=>$('dlgSign').close());
+$('sOk').addEventListener('click',()=>{
+  const c=sigDrawn&&trimCanvas(pad);$('dlgSign').close();if(!c)return;
+  addObj({type:'sign',src:c.toDataURL('image/png'),aspect:c.width/c.height,wFrac:.35});
+});
+/* select, drag, resize, delete */
+let drag=null;
+$('gPages').addEventListener('pointerdown',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){e.preventDefault();gObjs=gObjs.filter(o=>o.id!==+del.dataset.del);gSel=null;gRender();return}
+  const el=e.target.closest('.ob');
+  if(!el){if(gSel){gSel=null;gRender()}return}
+  e.preventDefault();
+  const o=gObjs.find(x=>x.id===+el.dataset.id),L=el.parentElement.getBoundingClientRect();
+  if(gSel!==o.id){gSel=o.id;gRender()}
+  drag={o,rz:!!e.target.closest('.rz'),sx:e.clientX,sy:e.clientY,ox:o.x,oy:o.y,ow:o.w,oh:o.h,W:L.width,H:L.height};
+  $('gPages').setPointerCapture(e.pointerId);
+});
+$('gPages').addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const d=drag,o=d.o,dx=(e.clientX-d.sx)/d.W,dy=(e.clientY-d.sy)/d.H;
+  if(d.rz){
+    /* the handle sits at the bottom-left corner: dragging it left grows the box, keeping its right edge in place */
+    let w=Math.max(.04,Math.min(d.ox+d.ow,d.ow-dx));
+    let h=o.type==='white'?Math.max(.015,Math.min(1-d.oy,d.oh+dy)):w*(d.oh/d.ow);
+    if(o.type!=='white'&&d.oy+h>1){h=1-d.oy;w=h*(d.ow/d.oh)}
+    o.x=d.ox+d.ow-w;o.w=w;o.h=h;
+  }else{o.x=Math.min(1-o.w,Math.max(0,d.ox+dx));o.y=Math.min(1-o.h,Math.max(0,d.oy+dy))}
+  const el=document.querySelector(`.ob[data-id="${o.id}"]`);
+  if(el)Object.assign(el.style,{left:o.x*100+'%',top:o.y*100+'%',width:o.w*100+'%',height:o.h*100+'%'});
+});
+['pointerup','pointercancel'].forEach(t=>$('gPages').addEventListener(t,()=>{drag=null}));
+/* turn a canvas by deg degrees clockwise */
+function turn(c,deg){
+  deg=((deg%360)+360)%360;if(!deg)return c;
+  const o=document.createElement('canvas'),q=deg%180;o.width=q?c.height:c.width;o.height=q?c.width:c.height;
+  const x=o.getContext('2d');x.translate(o.width/2,o.height/2);x.rotate(deg*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return o;
+}
+const loadImg=async src=>{const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);return c};
+$('gGo').addEventListener('click',async()=>{
+  $('gGo').disabled=true;$('gRes').innerHTML='';st('g','שומר…');prog('g',.3);
+  try{
+    const doc=await loadPdf(gBytes),pages=doc.getPages();
+    for(const o of gObjs){
+      const pg=await gView.doc.getPage(o.page),vp=pg.getViewport({scale:1});
+      const [x1,y1]=vp.convertToPdfPoint(o.x*vp.width,o.y*vp.height),[x2,y2]=vp.convertToPdfPoint((o.x+o.w)*vp.width,(o.y+o.h)*vp.height);
+      const r={x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1)},page=pages[o.page-1];
+      if(o.type==='white')page.drawRectangle({...r,color:PDFLib.rgb(1,1,1)});
+      else{
+        /* the page may be shown rotated; turn the picture the other way so it looks upright */
+        const c=turn(await loadImg(o.src),-vp.rotation);
+        const png=await doc.embedPng(await new Promise(res=>c.toBlob(b=>b.arrayBuffer().then(res),'image/png')));
+        page.drawImage(png,r);
+      }
+    }
+    prog('g',.8);
+    results($('gRes'),[await out(doc,fname($('gName').value,'חתום'))]);st('g','מוכן');
+  }catch(e){st('g','השמירה נכשלה: '+e.message)}
+  prog('g',null);$('gGo').disabled=!gObjs.length;
+});
 
 /* ---------- install button and offline support (web version) ---------- */
 let ip=null;

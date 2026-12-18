@@ -2,6 +2,7 @@ package com.david.pdfmerger;
 
 import android.app.Activity;
 import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -50,6 +51,19 @@ public class MainActivity extends Activity {
     private void toast(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
 
     class Bridge {
+        @JavascriptInterface public void copy(String text) {
+            runOnUiThread(() -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(ClipData.newPlainText("PDF", text));
+                toast("הטקסט הועתק");
+            });
+        }
+        @JavascriptInterface public void shareText(String text) {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            runOnUiThread(() -> startActivity(Intent.createChooser(i, "שיתוף")));
+        }
         @JavascriptInterface public void save(String name, String b64) {
             pending = Base64.decode(b64, Base64.DEFAULT);
             runOnUiThread(() -> {
