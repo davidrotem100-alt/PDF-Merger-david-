@@ -6,8 +6,19 @@ android {
         applicationId 'com.david.pdfmerger'
         minSdk 24
         targetSdk 34
-        versionCode 5
-        versionName '5.0'
+        versionCode 6
+        versionName '5.1'
     }
+    /* the key comes from the SIGNING_KEY secret (see the workflow) and is never stored in the repository */
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'missing.p12')
+            storeType 'pkcs12'
+            storePassword 'pdf-merger'
+            keyAlias 'pdf-merger'
+            keyPassword 'pdf-merger'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

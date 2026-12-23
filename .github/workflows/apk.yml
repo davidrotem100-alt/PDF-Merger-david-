@@ -19,12 +19,20 @@ jobs:
           gradle-version: '8.9'
       - name: Copy the web app into the Android app
         run: cp index.html android/app/src/main/assets/index.html
+      - name: Restore the signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then echo "::error::The SIGNING_KEY secret is missing, so no APK was published"; exit 1; fi
+          echo "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.p12"
       - name: Build
-        run: gradle -p android assembleDebug --no-daemon
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/key.p12
+        run: gradle -p android assembleRelease --no-daemon
       - name: Publish the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk pdf-merger.apk
+          cp android/app/build/outputs/apk/release/app-release.apk pdf-merger.apk
           gh release delete apk -y --cleanup-tag || true
           gh release create apk pdf-merger.apk --title "מיזוג PDF - קובץ התקנה לאנדרואיד" --notes "להורדה בטלפון: pdf-merger.apk" --latest

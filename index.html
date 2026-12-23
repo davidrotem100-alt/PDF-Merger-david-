@@ -174,7 +174,8 @@ dialog{max-height:92dvh;overflow:auto}
 .cropbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;min-height:120px;background:repeating-conic-gradient(#e3e3ea 0 25%,#fff 0 50%) 0 0/18px 18px}
 .cropbox canvas{display:block;max-width:100%;max-height:38dvh;touch-action:none;cursor:crosshair}
 .cropbox i{position:absolute;border:2px solid var(--red);background:rgba(228,0,43,.12);pointer-events:none}
-.dbtn button:disabled{opacity:.35;cursor:default}align-items:center;gap:10px;min-height:48px;font-weight:600;font-size:15px;cursor:pointer}
+.dbtn button:disabled{opacity:.35;cursor:default}
+.ck{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;font-size:15px;cursor:pointer}
 .ck input{width:22px;height:22px;accent-color:var(--red);flex:none}
 input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
 dialog input[type=text]{background:var(--surf2);box-shadow:none}
@@ -351,6 +352,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
       <label>סיבוב<input type="range" id="gRot" min="-180" max="180" step="1" value="0" dir="ltr"><output id="gRotV">0°</output></label>
       <button id="gAll">לכל העמודים</button>
     </div></div></div>
+    <label class="ck" id="gMarkF" hidden><input type="checkbox" id="gMark" checked><span>להוסיף בתחתית העמוד החתום: "נחתם אלקטרונית באמצעות כלי PDF", עם תאריך ושעה</span></label>
     <div class="field" id="gNameF" hidden><label for="gName">שם הקובץ החדש</label><input type="text" id="gName" value="חתום"></div>
     <div class="res" id="gRes"></div>
   </div>
@@ -393,6 +395,13 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <div class="field" style="margin-top:8px"><label for="nName">שם החותמת</label><input type="text" id="nName" maxlength="40"></div>
   <div class="dbtn"><button type="button" id="nReset">ביטול החיתוך</button><button type="button" class="ok" id="nOk">שמירה</button></div>
   <div class="dbtn" style="grid-template-columns:1fr;margin-top:8px"><button type="button" id="nCancel">ביטול</button></div>
+</dialog>
+<dialog id="dlgDecl" aria-labelledby="dcH">
+  <h3 id="dcH">הצהרה</h3>
+  <img id="dcImg" alt="" style="display:block;width:100%;height:110px;object-fit:contain;background:#fff;border-radius:14px;padding:8px">
+  <label class="ck"><input type="checkbox" id="dcCk"><span id="dcTxt"></span></label>
+  <p class="hint">ההצהרה ומועד האישור נשמרים עם החותמת, במכשיר הזה בלבד.</p>
+  <div class="dbtn"><button type="button" id="dcNo">ביטול</button><button type="button" class="ok" id="dcOk" disabled>אישור</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -815,6 +824,7 @@ $('rHits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* ---------- text and signature ---------- */
 let gBytes=null,gView=null,gObjs=[],gSel=null,gId=0;
+const isSigned=o=>o.type==='sign'||o.type==='stamp';
 const RTL=/[\u0590-\u05FF\u0600-\u06FF]/;
 function textImage(text,color){
   const lines=text.split('\n'),fs=72,lh=fs*1.25,pad=12,c=document.createElement('canvas'),x=c.getContext('2d');
@@ -838,7 +848,7 @@ function gRender(){
       style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${o.h*100}%">${o.src?`<img src="${o.src}" alt="" style="transform:rotate(${o.rot||0}deg)">`:''}
       <button class="del" data-del="${o.id}" aria-label="מחיקה">${ico('x',14)}</button><span class="rz" aria-hidden="true"></span></div>`).join('');
   });
-  $('gGo').disabled=!gObjs.length;gSelBar();
+  $('gGo').disabled=!gObjs.length;$('gMarkF').hidden=!gObjs.some(isSigned);gSelBar();
 }
 /* the page whose middle is closest to the middle of the screen */
 function currentPage(){
@@ -888,11 +898,14 @@ pad.addEventListener('pointermove',e=>{if(!sigLast)return;const r=pad.getBoundin
 ['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{sigLast=null}));
 $('sClear').addEventListener('click',sigReset);
 $('sCancel').addEventListener('click',()=>$('dlgSign').close());
-$('sOk').addEventListener('click',()=>{
+$('sOk').addEventListener('click',async()=>{
   const c=sigDrawn&&trimCanvas(pad);$('dlgSign').close();if(!c)return;
   const src=c.toDataURL('image/png'),aspect=c.width/c.height;
-  if($('sKeep').checked)stampSave({name:'חתימה',src,aspect});
   addObj({type:'sign',src,aspect,wFrac:.35});
+  if($('sKeep').checked){
+    const declared=await declare('חתימה',src);
+    if(declared)stampSave({name:'חתימה',src,aspect,declared});else toast('החתימה נוספה למסמך, אבל לא נשמרה');
+  }
 });
 /* ---------- saved stamps (kept in this device's IndexedDB) ---------- */
 let stDbP=null,stItems=[];
@@ -902,6 +915,16 @@ const stDb=()=>stDbP||(stDbP=new Promise((res,rej)=>{
   r.onsuccess=()=>res(r.result);r.onerror=()=>{stDbP=null;rej(r.error)};
 }));
 const stRun=async(mode,fn)=>{const db=await stDb();return new Promise((res,rej)=>{const t=db.transaction('stamps',mode),q=fn(t.objectStore('stamps'));t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error)})};
+/* A stamp is saved or used only after its owner declares it is theirs. Gives the time of the declaration, or null. */
+function declare(name,src){
+  const d=$('dlgDecl');$('dcImg').src=src;$('dcCk').checked=false;$('dcOk').disabled=true;d.returnValue='';
+  $('dcTxt').textContent=`אני מצהיר/ה ש"${name}" שייכת לי, או שיש לי הרשאה להשתמש בה.`;
+  d.showModal();
+  return new Promise(res=>d.addEventListener('close',()=>res(d.returnValue==='ok'?new Date().toISOString():null),{once:true}));
+}
+$('dcCk').addEventListener('change',()=>{$('dcOk').disabled=!$('dcCk').checked});
+$('dcOk').addEventListener('click',()=>$('dlgDecl').close('ok'));
+$('dcNo').addEventListener('click',()=>$('dlgDecl').close(''));
 async function stampSave(s){
   try{await stRun('readwrite',o=>o.add(s));navigator.storage?.persist?.().catch(()=>{});toast('נשמר בחותמות שלי');return true}
   catch(e){toast('לא הצלחתי לשמור במכשיר');return false}
@@ -924,6 +947,11 @@ $('stList').addEventListener('click',async e=>{
   }else if(use){
     if($('gTools').hidden){$('dlgStamps').close();toast('קודם בוחרים קובץ PDF');return}
     const s=stItems.find(x=>x.id===+use.dataset.use);
+    /* stamps saved before version 5.1 have no declaration yet: ask once */
+    if(!s.declared){
+      const at=await declare(s.name,s.src);if(!at)return;
+      s.declared=at;try{await stRun('readwrite',o=>o.put(s))}catch(err){}
+    }
     $('dlgStamps').close();addObj({type:'stamp',src:s.src,aspect:s.aspect,wFrac:.3});
   }
 });
@@ -985,7 +1013,9 @@ $('nOk').addEventListener('click',async()=>{
   clearTimeout(nT);nDraw();
   const t=trimCanvas(nOut);if(!t){toast('לא נשאר כלום בתמונה. כדאי להחליש את ההסרה');return}
   const c=fit(t,t.width,t.height,1000);
-  if(await stampSave({name:$('nName').value.trim()||'חותמת',src:c.toDataURL('image/png'),aspect:c.width/c.height})){$('dlgNew').close();stShow()}
+  const name=$('nName').value.trim()||'חותמת',src=c.toDataURL('image/png'),declared=await declare(name,src);
+  if(!declared)return;
+  if(await stampSave({name,src,aspect:c.width/c.height,declared})){$('dlgNew').close();stShow()}
 });
 let nDrag=null;
 const nPos=e=>{const r=$('nCv').getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
@@ -1066,6 +1096,21 @@ function turn(c,deg){
   const x=o.getContext('2d');x.translate(o.width/2,o.height/2);x.rotate(deg*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return o;
 }
 const loadImg=async src=>{const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);return c};
+/* one small line at the bottom of every page that has a signature or a stamp, and the same line in the file's properties */
+async function signMark(doc,pages){
+  const now=new Date(),when=now.toLocaleDateString('he-IL')+' '+now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  const t=`נחתם אלקטרונית באמצעות כלי PDF\u200f · ${when}`,made={};
+  await document.fonts.load('600 72px Heebo',t);
+  for(const n of new Set(gObjs.filter(isSigned).map(o=>o.page))){
+    const vp=(await gView.doc.getPage(n)).getViewport({scale:1});
+    const c=textImage(t,'#55555f'),h=Math.min(13,vp.width*.9*c.height/c.width),w=h*c.width/c.height;
+    const [x1,y1]=vp.convertToPdfPoint((vp.width-w)/2,vp.height-h-5),[x2,y2]=vp.convertToPdfPoint((vp.width+w)/2,vp.height-5);
+    const k=vp.rotation;
+    made[k]=made[k]||await doc.embedPng(await new Promise(res=>turn(c,-k).toBlob(b=>b.arrayBuffer().then(res),'image/png')));
+    pages[n-1].drawImage(made[k],{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1)});
+  }
+  doc.setSubject(t);
+}
 $('gGo').addEventListener('click',async()=>{
   $('gGo').disabled=true;$('gRes').innerHTML='';st('g','שומר…');prog('g',.3);
   try{
@@ -1082,6 +1127,7 @@ $('gGo').addEventListener('click',async()=>{
         page.drawImage(png,r);
       }
     }
+    if($('gMark').checked&&gObjs.some(isSigned))await signMark(doc,pages);
     prog('g',.8);
     results($('gRes'),[await out(doc,fname($('gName').value,'חתום'))]);st('g','מוכן');
   }catch(e){st('g','השמירה נכשלה: '+e.message)}
