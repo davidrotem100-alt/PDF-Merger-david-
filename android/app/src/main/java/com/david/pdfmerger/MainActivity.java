@@ -37,8 +37,12 @@ public class MainActivity extends Activity {
                 pickCallback = cb;
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/pdf");
-                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                /* offer the kind of file the page asked for: PDF files or pictures */
+                String type = "application/pdf";
+                String[] accept = p.getAcceptTypes();
+                if (accept != null) for (String a : accept) if (a != null && a.startsWith("image/")) type = "image/*";
+                i.setType(type);
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try { startActivityForResult(i, PICK); }
                 catch (Exception e) { pickCallback = null; return false; }
                 return true;
