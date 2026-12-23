@@ -184,6 +184,21 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 .selbar button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--surf2);font-weight:700;font-size:14px;cursor:pointer}
 .selbar button:active{background:var(--tint);color:var(--red)}
 .selbar label{flex:1;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.selbar .in{flex-wrap:wrap}.selbar label{flex:1 1 100%}.selbar button{flex:1}
+/* stamp settings screen */
+.sstick{position:sticky;top:64px;z-index:3;padding:4px 0 8px;background:var(--bg)}
+.sprev{position:relative;margin:0 auto;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;touch-action:none;cursor:pointer;container-type:inline-size}
+.sprev img{position:absolute;pointer-events:none;user-select:none;-webkit-user-select:none}
+.sprev .bg{inset:0;width:100%;height:100%}
+.sprev p{position:absolute;inset-inline:0;bottom:.6%;margin:0;text-align:center;font-size:1.5cqw;font-weight:600;color:#55555f;pointer-events:none}
+.card{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--surf);box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px}
+.card .sw{flex-wrap:wrap;gap:12px}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}
+.pos button{min-height:46px;border:0;border-radius:12px;background:var(--surf2);cursor:pointer;display:grid;place-items:center}
+.pos i{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.pos .on{background:var(--red)}.pos .on i{background:#fff}
+.srow{display:flex;align-items:center;gap:10px}.srow output{flex:none;width:44px;text-align:center;direction:ltr}
 .selbar output{flex:none;width:42px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
 #v-sign{padding-bottom:210px}
 [hidden]{display:none!important}
@@ -350,6 +365,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
     <div class="pages" id="gPages"></div>
     <div class="selbar" id="gSelBar" hidden><div class="wrap"><div class="in">
       <label>סיבוב<input type="range" id="gRot" min="-180" max="180" step="1" value="0" dir="ltr"><output id="gRotV">0°</output></label>
+      <button id="gSet">הגדרות</button>
       <button id="gAll">לכל העמודים</button>
     </div></div></div>
     <label class="ck" id="gMarkF" hidden><input type="checkbox" id="gMark" checked><span>להוסיף בתחתית העמוד החתום: "נחתם אלקטרונית באמצעות כלי PDF", עם תאריך ושעה</span></label>
@@ -357,6 +373,23 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
     <div class="res" id="gRes"></div>
   </div>
   <div class="bar"><div class="wrap"><div class="prog" id="gProg"><i></i></div><div class="status" id="gStat" role="status"></div><button class="cta" id="gGo" disabled>שמירת הקובץ</button></div></div>
+</section>
+
+<!-- settings of one stamp or signature -->
+<section class="view" id="v-stamp" hidden>
+  <div class="top"><div class="wrap"><button class="back" aria-label="חזרה בלי לשמור"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2 id="sTitle">הגדרות חותמת</h2></div></div>
+  <div class="wrap">
+    <div class="sstick"><div class="sprev" id="sPrev"><img class="bg" id="sBg" alt=""><img id="sIm" alt=""><p id="sLine">נחתם אלקטרונית באמצעות כלי PDF · תאריך ושעה</p></div>
+    <p class="hint" id="sHint"></p></div>
+    <div class="card"><h3>צבע</h3>
+      <div class="seg"><label><input type="radio" name="sMode" value="orig">צבע מקורי</label><label><input type="radio" name="sMode" value="tint">צבע אחר</label></div>
+      <div class="sw" id="sCols" hidden></div>
+    </div>
+    <div class="card"><h3>מיקום בדף</h3><div class="pos" id="sPos"></div></div>
+    <div class="card"><h3><label for="sSize">גודל</label></h3><div class="srow"><input type="range" id="sSize" min="5" max="100" dir="ltr"><output id="sSizeV"></output></div></div>
+    <div class="card"><label class="ck"><input type="checkbox" id="sMark"><span>להוסיף את השורה "נחתם אלקטרונית באמצעות כלי PDF"</span></label></div>
+  </div>
+  <div class="bar"><div class="wrap"><button class="cta" id="sSave">הוספה למסמך</button></div></div>
 </section>
 
 <dialog id="dlgText">
@@ -486,9 +519,10 @@ const st=(k,t)=>{$(k+'Stat').textContent=t};
 const prog=(k,f)=>{const p=$(k+'Prog');p.classList.toggle('on',f!=null);p.firstChild.style.width=((f||0)*100)+'%'};
 
 /* ---------- navigation (hash, so the phone's back button works) ---------- */
-const VIEWS=['merge','split','edit','img','read','sign'];
+const VIEWS=['merge','split','edit','img','read','sign','stamp'];
 function route(){
   const v=location.hash.slice(1);
+  if(v==='stamp'&&!window.stampDraft){history.replaceState(null,'','#sign');return route()}
   const on=VIEWS.includes(v)?v:'';
   $('home').hidden=!!on;
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==on);
@@ -857,11 +891,15 @@ function currentPage(){
   return best;
 }
 function addObj(o){
-  const page=currentPage(),pg=$('gPages').children[page-1],ar=pg.clientWidth/pg.clientHeight;
-  if(o.aspect){o.w=Math.min(.7,o.wFrac||.5);o.h=o.w*ar/o.aspect;if(o.h>.4){o.h=.4;o.w=o.h*o.aspect/ar}}
-  Object.assign(o,{id:++gId,page,x:(1-o.w)/2,y:Math.max(0,(1-o.h)/2)});
+  placeObj(o,currentPage());
   gObjs.push(o);gSel=o.id;gRender();$('gRes').innerHTML='';
   document.querySelector('.ob.sel')?.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function placeObj(o,page){
+  const pg=$('gPages').children[page-1],ar=pg.clientWidth/pg.clientHeight;
+  if(o.aspect){o.w=Math.min(.7,o.wFrac||.5);o.h=o.w*ar/o.aspect;if(o.h>.4){o.h=.4;o.w=o.h*o.aspect/ar}}
+  Object.assign(o,{id:++gId,page,x:(1-o.w)/2,y:Math.max(0,(1-o.h)/2)});
+  return o;
 }
 picker($('gFile'),async files=>{
   const f=files.find(isPdf);if(!f)return;
@@ -871,7 +909,7 @@ picker($('gFile'),async files=>{
     gBytes=await readBytes(f);await loadPdf(gBytes);
     gView=await pageList($('gPages'),gBytes,async div=>{if(!div.querySelector('.layer')){const l=document.createElement('div');l.className='layer';div.append(l)}gRender()});
     $('gPages').querySelectorAll('.pg').forEach(div=>{const l=document.createElement('div');l.className='layer';div.append(l)});
-    $('gTools').hidden=false;$('gLib').hidden=true;$('gNameF').hidden=false;$('gName').value=base(f)+'_חתום';
+    $('gMark').checked=true;$('gTools').hidden=false;$('gLib').hidden=true;$('gNameF').hidden=false;$('gName').value=base(f)+'_חתום';
     compact('gPick',true,'החלפת קובץ');st('g',`${gView.doc.numPages} עמודים. בוחרים כלי למעלה.`);
   }catch(e){st('g',BAD);$('gTools').hidden=true;$('gLib').hidden=false}
   gRender();
@@ -952,7 +990,7 @@ $('stList').addEventListener('click',async e=>{
       const at=await declare(s.name,s.src);if(!at)return;
       s.declared=at;try{await stRun('readwrite',o=>o.put(s))}catch(err){}
     }
-    $('dlgStamps').close();addObj({type:'stamp',src:s.src,aspect:s.aspect,wFrac:.3});
+    $('dlgStamps').close();openSet(placeObj({type:'stamp',src:s.src,aspect:s.aspect,wFrac:.3},currentPage()),true);
   }
 });
 /* new stamp from a picture: crop, remove the paper, save */
@@ -1033,6 +1071,7 @@ $('nCv').addEventListener('pointermove',e=>{
 /* options for the selected picture: tilt, and the same place on every page */
 function gSelBar(){
   const o=gObjs.find(x=>x.id===gSel&&x.src);$('gSelBar').hidden=!o;if(!o)return;
+  $('gSet').hidden=!isSigned(o);
   $('gRot').value=o.rot||0;$('gRotV').textContent=(o.rot||0)+'°';$('gAll').hidden=gView.doc.numPages<2;
 }
 $('gRot').addEventListener('input',()=>{
@@ -1040,8 +1079,8 @@ $('gRot').addEventListener('input',()=>{
   let v=+$('gRot').value;if(Math.abs(v)<3)v=0;o.rot=v;$('gRotV').textContent=v+'°';$('gRes').innerHTML='';
   const im=document.querySelector(`.ob[data-id="${o.id}"] img`);if(im)im.style.transform=`rotate(${v}deg)`;
 });
-$('gAll').addEventListener('click',()=>{
-  const o=gObjs.find(x=>x.id===gSel);if(!o)return;
+$('gAll').addEventListener('click',()=>{const o=gObjs.find(x=>x.id===gSel);if(o){toAll(o);toast(`נוסף לכל ${gView.doc.numPages} העמודים`)}});
+function toAll(o){
   const size=n=>gView.info[n-1].vp1,s=size(o.page),asp=o.w*s.width/(o.h*s.height);
   o.group=o.group||o.id;gObjs=gObjs.filter(x=>x===o||x.group!==o.group);
   for(let n=1;n<=gView.doc.numPages;n++){
@@ -1049,7 +1088,85 @@ $('gAll').addEventListener('click',()=>{
     const v=size(n);let w=Math.min(1,o.w*s.width/v.width),h=w*v.width/asp/v.height;if(h>1){h=1;w=asp*v.height/v.width}
     gObjs.push({...o,id:++gId,page:n,w,h,x:Math.min(o.x,1-w),y:Math.min(o.y,1-h)});
   }
-  $('gRes').innerHTML='';gRender();toast(`נוסף לכל ${gView.doc.numPages} העמודים`);
+  $('gRes').innerHTML='';gRender();
+}
+/* ---------- stamp settings screen: works on a copy, so going back changes nothing ---------- */
+const INKS=[['כחול','#1a4fd6'],['כחול כהה','#0b2a6b'],['שחור','#111111'],['אדום','#d0021b'],['בורדו','#7a1029'],['ירוק','#0a7a3b'],['סגול','#6a1fb0'],['אפור','#5f6368']];
+let sIsNew=false,sScroll=0,sJump=false,sTick=0;
+$('sCols').innerHTML=INKS.map(([n,c])=>`<label style="background:${c}"><input type="radio" name="sCol" value="${c}" aria-label="${n}"></label>`).join('');
+$('sPos').innerHTML=['למעלה','באמצע','למטה'].flatMap((v,y)=>['שמאל','מרכז','ימין'].map((h,x)=>`<button type="button" data-x="${x}" data-y="${y}" aria-label="${v}, ${h}"><i></i></button>`)).join('');
+/* Recolours the ink: how dark a pixel is on white paper becomes how solid the new colour is. */
+async function tint(src,hex){
+  let c=await loadImg(src),x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data,solid=0;
+  for(let i=3;i<d.length;i+=4)if(d[i]>240)solid++;
+  if(solid>d.length/4*.95){clearPaper(c,.16);im=x.getImageData(0,0,c.width,c.height);d=im.data}
+  const hist=new Uint32Array(256),dark=new Uint8Array(d.length/4);let n=0;
+  for(let i=0,p=0;i<d.length;i+=4,p++){const v=dark[p]=Math.round((255-Math.min(d[i],d[i+1],d[i+2]))*d[i+3]/255);if(v>50){hist[v]++;n++}}
+  let top=255,k=n*.3;while(top>50&&(k-=hist[top])>0)top--;
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+  for(let i=0,p=0;i<d.length;i+=4,p++){d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=Math.min(255,dark[p]/top*255)}
+  x.putImageData(im,0,0);return c.toDataURL('image/png');
+}
+function openSet(o,isNew){
+  window.stampDraft={...o,src0:o.src0||o.src};sIsNew=isNew;sScroll=scrollY;sJump=false;
+  const d=stampDraft,v=gView.info[d.page-1].vp1,ar=v.width/v.height;
+  $('sTitle').textContent=d.type==='sign'?'הגדרות חתימה':'הגדרות חותמת';
+  $('sHint').textContent=`עמוד ${d.page}. נוגעים בדף או גוררים כדי למקם.`+(d.group?' השינויים יחולו על כל העמודים.':'');
+  $('sSave').textContent=isNew?'הוספה למסמך':'שמירת השינויים';
+  Object.assign($('sPrev').style,{aspectRatio:ar,width:`min(100%,${(34*ar).toFixed(2)}dvh)`});
+  const bg=$('gPages').children[d.page-1].querySelector(':scope>img');$('sBg').hidden=!bg;if(bg)$('sBg').src=bg.src;
+  document.querySelector(`[name=sMode][value=${d.color?'tint':'orig'}]`).checked=true;
+  document.querySelectorAll('[name=sCol]').forEach(i=>i.checked=i.value===(d.color||INKS[0][1]));
+  $('sCols').hidden=!d.color;$('sMark').checked=$('gMark').checked;$('sSave').disabled=false;
+  sDraw();location.hash='stamp';
+}
+const sSpot=(x,y,d)=>[[.04,(1-d.w)/2,.96-d.w][x],[.04,(1-d.h)/2,.95-d.h][y]].map((v,i)=>Math.min(1-(i?d.h:d.w),Math.max(0,v)));
+function sDraw(){
+  const d=stampDraft,im=$('sIm');if(im.getAttribute('src')!==d.src)im.src=d.src;
+  Object.assign(im.style,{left:d.x*100+'%',top:d.y*100+'%',width:d.w*100+'%',height:d.h*100+'%',transform:`rotate(${d.rot||0}deg)`});
+  $('sSize').value=Math.round(d.w*100);$('sSizeV').textContent=Math.round(d.w*100)+'%';$('sLine').hidden=!$('sMark').checked;
+  $('sPos').querySelectorAll('button').forEach(b=>{const [x,y]=sSpot(+b.dataset.x,+b.dataset.y,d);b.classList.toggle('on',Math.abs(x-d.x)<.004&&Math.abs(y-d.y)<.004)});
+}
+async function sColour(){
+  const d=stampDraft,on=document.querySelector('[name=sMode]:checked').value==='tint',n=++sTick;
+  $('sCols').hidden=!on;$('sSave').disabled=true;
+  const color=on?document.querySelector('[name=sCol]:checked').value:null;
+  try{const src=color?await tint(d.src0,color):d.src0;if(n!==sTick||d!==window.stampDraft)return;d.src=src;d.color=color;sDraw()}
+  catch(e){toast('לא הצלחתי לשנות את הצבע')}
+  if(n===sTick)$('sSave').disabled=false;
+}
+document.querySelectorAll('[name=sMode],[name=sCol]').forEach(i=>i.addEventListener('change',sColour));
+$('sMark').addEventListener('change',sDraw);
+$('sPos').addEventListener('click',e=>{const b=e.target.closest('button'),d=stampDraft;if(b){[d.x,d.y]=sSpot(+b.dataset.x,+b.dataset.y,d);sDraw()}});
+$('sSize').addEventListener('input',()=>{
+  /* a stamp in one of the nine places stays there; any other keeps its centre */
+  const d=stampDraft,on=$('sPos').querySelector('.on'),k=d.h/d.w,cx=d.x+d.w/2,cy=d.y+d.h/2;
+  d.w=+$('sSize').value/100;d.h=d.w*k;if(d.h>1){d.h=1;d.w=1/k}
+  [d.x,d.y]=on?sSpot(+on.dataset.x,+on.dataset.y,d):[Math.min(1-d.w,Math.max(0,cx-d.w/2)),Math.min(1-d.h,Math.max(0,cy-d.h/2))];
+  sDraw();
+});
+let sDrag=null;
+$('sPrev').addEventListener('pointerdown',e=>{
+  const d=stampDraft,r=$('sPrev').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const inside=x>=d.x&&x<=d.x+d.w&&y>=d.y&&y<=d.y+d.h;
+  sDrag={r,dx:inside?x-d.x:d.w/2,dy:inside?y-d.y:d.h/2};$('sPrev').setPointerCapture(e.pointerId);sMove(e);
+});
+function sMove(e){
+  if(!sDrag)return;const d=stampDraft,{r,dx,dy}=sDrag;
+  d.x=Math.min(1-d.w,Math.max(0,(e.clientX-r.left)/r.width-dx));d.y=Math.min(1-d.h,Math.max(0,(e.clientY-r.top)/r.height-dy));sDraw();
+}
+$('sPrev').addEventListener('pointermove',sMove);
+['pointerup','pointercancel'].forEach(t=>$('sPrev').addEventListener(t,()=>{sDrag=null}));
+$('gSet').addEventListener('click',()=>{const o=gObjs.find(x=>x.id===gSel);if(o)openSet(o,false)});
+$('sSave').addEventListener('click',()=>{
+  const d=stampDraft;$('gMark').checked=$('sMark').checked;
+  if(sIsNew)gObjs.push(d);else gObjs=gObjs.map(o=>o.id===d.id?d:o);
+  gSel=d.id;if(d.group)toAll(d);$('gRes').innerHTML='';sJump=true;history.back();
+});
+addEventListener('hashchange',()=>{
+  if(!window.stampDraft||location.hash!=='#sign')return;
+  window.stampDraft=null;gRender();scrollTo(0,sScroll);
+  if(sJump)document.querySelector('.ob.sel')?.scrollIntoView({block:'center'});
 });
 /* page box, in page units, that holds the picture after it is tilted around its centre */
 function tiltBox(o,vp){
