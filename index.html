@@ -186,6 +186,13 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 .selbar label{flex:1;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .selbar .in{flex-wrap:wrap}.selbar label{flex:1 1 100%}.selbar button{flex:1}
 /* stamp settings screen */
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.mbox{margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);width:fit-content}
+.mbox canvas{display:block;max-width:100%;max-height:34dvh;touch-action:none;cursor:crosshair}
+.card input[type=text],.card textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:0;border-radius:14px;background:var(--surf2);color:var(--ink);box-shadow:none}
+.card textarea{min-height:84px;resize:vertical;display:block}
+.card .fl{display:block;margin:12px 0 6px;font-size:14px;font-weight:600;color:var(--mut)}
+.card .dbtn button:disabled{opacity:.35}
 .sstick{position:sticky;top:64px;z-index:3;padding:4px 0 8px;background:var(--bg)}
 .sprev{position:relative;margin:0 auto;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;touch-action:none;cursor:pointer;container-type:inline-size}
 .sprev img{position:absolute;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -392,6 +399,31 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <div class="bar"><div class="wrap"><button class="cta" id="sSave">הוספה למסמך</button></div></div>
 </section>
 
+<!-- draw a new stamp -->
+<section class="view" id="v-make" hidden>
+  <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>שרטוט חותמת</h2></div></div>
+  <div class="wrap">
+    <div class="sstick"><div class="mbox"><canvas id="mkCv" aria-label="החותמת. אפשר לצייר עליה באצבע"></canvas></div><p class="hint">מציירים באצבע ישר על החותמת.</p></div>
+    <div class="card"><h3>ציור באצבע</h3>
+      <label class="fl" for="mkPen" style="margin-top:0">עובי הקו</label><input type="range" id="mkPen" min="4" max="40" value="12" dir="ltr">
+      <div class="dbtn" style="margin-top:8px"><button type="button" id="mkUndo">ביטול הקו האחרון</button><button type="button" id="mkClear">מחיקת הציור</button></div>
+    </div>
+    <div class="card"><h3>מסגרת</h3>
+      <div class="seg three"><label><input type="radio" name="mkShape" value="circle" checked>עיגול</label><label><input type="radio" name="mkShape" value="rect">מלבן</label><label><input type="radio" name="mkShape" value="none">בלי</label></div>
+      <label class="ck" id="mkDblF"><input type="checkbox" id="mkDbl" checked>קו כפול</label>
+    </div>
+    <div class="card"><h3>טקסט</h3>
+      <div id="mkArcs"><label class="fl" for="mkTop" style="margin-top:0">סביב העיגול, למעלה</label><input type="text" id="mkTop" maxlength="60" placeholder="למשל: שם העסק">
+      <label class="fl" for="mkBot">סביב העיגול, למטה</label><input type="text" id="mkBot" maxlength="40" placeholder="למשל: טלפון"></div>
+      <label class="fl" for="mkMid">באמצע (אפשר כמה שורות)</label><textarea id="mkMid" maxlength="160"></textarea>
+      <label class="fl" for="mkFs">גודל הטקסט שבאמצע</label><input type="range" id="mkFs" min="30" max="100" value="80" dir="ltr">
+    </div>
+    <div class="card"><h3>צבע</h3><div class="sw" id="mkCols"></div></div>
+    <div class="card"><h3><label for="mkName">שם החותמת</label></h3><input type="text" id="mkName" maxlength="40"></div>
+  </div>
+  <div class="bar"><div class="wrap"><button class="cta" id="mkSave">שמירה בחותמות שלי</button></div></div>
+</section>
+
 <dialog id="dlgText">
   <h3>הוספת טקסט</h3>
   <textarea id="tIn" placeholder="כותבים כאן…" aria-label="הטקסט"></textarea>
@@ -416,7 +448,8 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <h3>החותמות שלי</h3>
   <div class="stamps" id="stList"></div>
   <label class="pick small"><span class="ic"><svg width="22" height="22"><use href="#i-plus"/></svg></span><b>הוספת חותמת מתמונה</b><input type="file" id="stFile" accept="image/*"></label>
-  <p class="hint">מצלמים או סורקים את החותמת על דף לבן. היא נשמרת רק במכשיר הזה.</p>
+  <button type="button" class="libbtn" id="stDraw" style="background:var(--surf2);box-shadow:none"><svg width="22" height="22"><use href="#i-sign"/></svg>שרטוט חותמת חדשה</button>
+  <p class="hint">מצלמים חותמת קיימת על דף לבן, או משרטטים חדשה: מסגרת, טקסט וציור באצבע. החותמות נשמרות רק במכשיר הזה.</p>
   <div class="dbtn" style="grid-template-columns:1fr"><button type="button" id="stClose">סגירה</button></div>
 </dialog>
 <dialog id="dlgNew">
@@ -519,10 +552,10 @@ const st=(k,t)=>{$(k+'Stat').textContent=t};
 const prog=(k,f)=>{const p=$(k+'Prog');p.classList.toggle('on',f!=null);p.firstChild.style.width=((f||0)*100)+'%'};
 
 /* ---------- navigation (hash, so the phone's back button works) ---------- */
-const VIEWS=['merge','split','edit','img','read','sign','stamp'];
+const VIEWS=['merge','split','edit','img','read','sign','stamp','make'];
 function route(){
   const v=location.hash.slice(1);
-  if(v==='stamp'&&!window.stampDraft){history.replaceState(null,'','#sign');return route()}
+  if(v==='stamp'&&!window.stampDraft||v==='make'&&!window.makeOpen){history.replaceState(null,'','#sign');return route()}
   const on=VIEWS.includes(v)?v:'';
   $('home').hidden=!!on;
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==on);
@@ -1168,6 +1201,92 @@ addEventListener('hashchange',()=>{
   window.stampDraft=null;gRender();scrollTo(0,sScroll);
   if(sJump)document.querySelector('.ob.sel')?.scrollIntoView({block:'center'});
 });
+/* ---------- draw a stamp: frame, text and finger drawing ---------- */
+let mLines=[],mCur=null,mScroll=0,mSaved=false;
+$('mkCols').innerHTML=INKS.map(([n,c],i)=>`<label style="background:${c}"><input type="radio" name="mkCol" value="${c}" ${i?'':'checked'} aria-label="${n}"></label>`).join('');
+const mVal=n=>document.querySelector(`[name=${n}]:checked`).value;
+/* One line of text as a picture. The browser puts mixed Hebrew, English and numbers in the right order. */
+function lineImg(t,fs,col){
+  const c=document.createElement('canvas'),x=c.getContext('2d'),font=`700 ${fs}px Heebo, system-ui, sans-serif`;
+  x.font=font;c.width=Math.ceil(x.measureText(t).width)+8;c.height=Math.ceil(fs*1.3);
+  x.font=font;x.fillStyle=col;x.textBaseline='middle';x.textAlign='center';x.direction=RTL.test(t)?'rtl':'ltr';x.fillText(t,c.width/2,c.height/2);return c;
+}
+/* bends that picture around a circle of radius r, slice by slice */
+function arcText(x,t,r,maxAngle,fs,col,bottom){
+  let im=lineImg(t,fs,col);const room=r*maxAngle;
+  if(im.width>room)im=lineImg(t,Math.floor(fs*room/im.width),col);
+  for(let i=0;i<im.width;i++){
+    const a=(i-im.width/2)/r,w=Math.min(2.5,im.width-i);
+    x.save();x.rotate(bottom?-a:a);x.drawImage(im,i,0,w,im.height,0,(bottom?r:-r)-im.height/2,w,im.height);x.restore();
+  }
+}
+function mPaint(){
+  const shape=mVal('mkShape'),col=mVal('mkCol'),dbl=$('mkDbl').checked,W=shape==='circle'?900:1000,H=shape==='circle'?900:560;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.translate(W/2,H/2);
+  x.strokeStyle=x.fillStyle=col;x.lineCap=x.lineJoin='round';
+  const top=shape==='circle'?$('mkTop').value.trim():'',bot=shape==='circle'?$('mkBot').value.trim():'',arcs=!!(top||bot);
+  let bw=W*.9,bh=H*.86;
+  if(shape==='circle'){
+    const R=430,ring=arcs?R-135:0;
+    x.lineWidth=16;x.beginPath();x.arc(0,0,R,0,7);x.stroke();
+    if(dbl){x.lineWidth=6;x.beginPath();x.arc(0,0,R-22,0,7);x.stroke()}
+    if(arcs){x.lineWidth=6;x.beginPath();x.arc(0,0,ring,0,7);x.stroke()}
+    const mid=(ring+R-(dbl?25:8))/2;
+    if(top)arcText(x,top,mid,bot?3.4:5.2,78,col,false);
+    if(bot)arcText(x,bot,mid,top?2.2:5.2,78,col,true);
+    bw=bh=0;
+  }else if(shape==='rect'){
+    x.lineWidth=16;x.strokeRect(-W/2+14,-H/2+14,W-28,H-28);
+    if(dbl){x.lineWidth=6;x.strokeRect(-W/2+36,-H/2+36,W-72,H-72)}
+    bh=H*.76;
+  }
+  const lines=$('mkMid').value.split('\n').map(l=>l.trim());while(lines.length&&!lines[lines.length-1])lines.pop();while(lines.length&&!lines[0])lines.shift();
+  if(lines.length){
+    const inner=shape==='circle'?(arcs?275:390):0;
+    const fits=fs=>{
+      x.font=`700 ${fs}px Heebo, system-ui, sans-serif`;const lh=fs*1.2;
+      return lines.every((l,i)=>{const w=x.measureText(l).width/2,y=Math.abs((i-(lines.length-1)/2)*lh)+fs*.45;return inner?Math.hypot(w,y)<=inner:w*2<=bw&&y*2<=bh});
+    };
+    let fs=260;while(fs>14&&!fits(fs))fs-=2;fs*=$('mkFs').value/100;
+    x.font=`700 ${fs}px Heebo, system-ui, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+    lines.forEach((l,i)=>{x.direction=RTL.test(l)?'rtl':'ltr';x.fillText(l,0,(i-(lines.length-1)/2)*fs*1.2)});
+  }
+  for(const l of mLines){
+    x.lineWidth=l.w;x.beginPath();x.moveTo(...l.p[0]);
+    if(l.p.length===1)x.lineTo(l.p[0][0]+.1,l.p[0][1]);
+    for(let i=1;i<l.p.length-1;i++)x.quadraticCurveTo(...l.p[i],(l.p[i][0]+l.p[i+1][0])/2,(l.p[i][1]+l.p[i+1][1])/2);
+    if(l.p.length>1)x.lineTo(...l.p[l.p.length-1]);x.stroke();
+  }
+  return c;
+}
+function mDraw(){
+  const c=mPaint(),v=$('mkCv');if(v.width!==c.width||v.height!==c.height){v.width=c.width;v.height=c.height}
+  const x=v.getContext('2d');x.clearRect(0,0,v.width,v.height);x.drawImage(c,0,0);
+  const sh=mVal('mkShape');$('mkArcs').hidden=sh!=='circle';$('mkDblF').hidden=sh==='none';$('mkUndo').disabled=$('mkClear').disabled=!mLines.length;
+}
+$('stDraw').addEventListener('click',async()=>{
+  $('dlgStamps').close();mScroll=scrollY;mSaved=false;window.makeOpen=true;
+  if(!$('mkName').value)$('mkName').value='חותמת '+(stItems.length+1);
+  location.hash='make';mDraw();
+  try{await document.fonts.load('700 72px Heebo','אבA1')}catch(e){}mDraw();
+});
+document.querySelectorAll('#v-make input:not(#mkPen):not(#mkName),#v-make textarea').forEach(i=>i.addEventListener('input',mDraw));
+const mAt=e=>{const v=$('mkCv'),r=v.getBoundingClientRect();return[(e.clientX-r.left)/r.width*v.width-v.width/2,(e.clientY-r.top)/r.height*v.height-v.height/2]};
+$('mkCv').addEventListener('pointerdown',e=>{if(mCur)return;e.preventDefault();document.activeElement?.blur?.();$('mkCv').setPointerCapture(e.pointerId);mCur={id:e.pointerId,w:+$('mkPen').value,p:[mAt(e)]};mLines.push(mCur);mDraw()});
+$('mkCv').addEventListener('pointermove',e=>{if(!mCur||mCur.id!==e.pointerId)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])mCur.p.push(mAt(q));mDraw()});
+['pointerup','pointercancel'].forEach(t=>$('mkCv').addEventListener(t,e=>{if(mCur?.id===e.pointerId)mCur=null}));
+$('mkUndo').addEventListener('click',()=>{mLines.pop();mDraw()});
+$('mkClear').addEventListener('click',()=>{mLines=[];mDraw()});
+$('mkSave').addEventListener('click',async()=>{
+  const sh=mVal('mkShape'),any=mLines.length||$('mkMid').value.trim()||sh==='circle'&&($('mkTop').value.trim()||$('mkBot').value.trim());
+  if(!any){toast('קודם כותבים טקסט או מציירים');return}
+  const t=trimCanvas(mPaint());if(!t)return;
+  const name=$('mkName').value.trim()||'חותמת',src=t.toDataURL('image/png'),declared=await declare(name,src);
+  if(!declared||!await stampSave({name,src,aspect:t.width/t.height,declared}))return;
+  mLines=[];['mkTop','mkBot','mkMid','mkName'].forEach(i=>$(i).value='');mSaved=true;history.back();
+});
+/* going back keeps the drawing, so it can be continued; after saving, the list of stamps opens */
+addEventListener('hashchange',()=>{if(!window.makeOpen||location.hash!=='#sign')return;window.makeOpen=false;scrollTo(0,mScroll);if(mSaved)stShow()});
 /* page box, in page units, that holds the picture after it is tilted around its centre */
 function tiltBox(o,vp){
   const w=o.w*vp.width,h=o.h*vp.height,a=(o.rot||0)*Math.PI/180,s=Math.abs(Math.sin(a)),k=Math.abs(Math.cos(a)),W=w*k+h*s,H=w*s+h*k;
