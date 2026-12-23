@@ -5,5 +5,5 @@
 
 - `src.html`: קוד האפליקציה. `python3 build.py` בונה ממנו את `index.html` (קובץ אחד עם כל הספריות והגופן)
 - `android/`: האפליקציה לאנדרואיד. GitHub בונה ממנה קובץ התקנה (APK) בכל עדכון
-- חתימת ה-APK: מפתח קבוע שנשמר בסוד `SIGNING_KEY` של המאגר (Settings > Secrets > Actions). בלעדיו לא מתפרסמת גרסה
+- חתימת ה-APK: מפתח קבוע שנשמר בסוד `KEYSTORE_PASSWORD` (או `SIGNING_KEY`) של המאגר (Settings > Secrets > Actions). בלעדיו לא מתפרסמת גרסה
 - ספריות: pdf-lib (MIT), pdf.js (Apache 2.0), גופן Heebo (OFL)

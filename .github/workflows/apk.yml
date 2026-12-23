@@ -21,10 +21,11 @@ jobs:
         run: cp index.html android/app/src/main/assets/index.html
       - name: Restore the signing key
         env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY || secrets.KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$SIGNING_KEY" ]; then echo "::error::The SIGNING_KEY secret is missing, so no APK was published"; exit 1; fi
-          echo "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.p12"
+          if [ -z "$SIGNING_KEY" ]; then echo "::error::The signing key secret (SIGNING_KEY or KEYSTORE_PASSWORD) is missing, so no APK was published"; exit 1; fi
+          echo "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.p12" || { echo "::error::The secret does not hold the content of SIGNING_KEY.txt"; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/key.p12" -storepass pdf-merger 2>/dev/null | grep -q 'FF:9C:C4:82:A5:9C:C6:98:72:D7:00:23:99:1A:58:85:D3:7F:0E:10:DA:A3:12:D8:AC:AB:67:CA:FA:FC:B7:25' || { echo "::error::The secret is not the app's signing key"; exit 1; }
       - name: Build
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/key.p12
