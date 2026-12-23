@@ -6,8 +6,8 @@ android {
         applicationId 'com.david.pdfmerger'
         minSdk 24
         targetSdk 34
-        versionCode 8
-        versionName '5.3'
+        versionCode 9
+        versionName '6.0'
     }
     /* the key comes from the SIGNING_KEY secret (see the workflow) and is never stored in the repository */
     signingConfigs {
@@ -22,3 +22,4 @@ android {
     buildTypes { release { signingConfig signingConfigs.release } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+dependencies { implementation 'com.google.android.gms:play-services-auth:22.0.0' }

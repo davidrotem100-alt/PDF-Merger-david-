@@ -20,6 +20,7 @@
   --ink:light-dark(#0d0d12,#f4f4f6);--mut:light-dark(#6b6b76,#9898a3);--line:light-dark(#e6e6ec,#2a2a31);
   --red:#e4002b;--tint:light-dark(#ffe9ed,#3a0a14);--ok:light-dark(#0a8f4e,#3ddc84);
   --r:22px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px light-dark(rgba(20,20,40,.06),rgba(0,0,0,.4))}
+:root{--ph:34dvh}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -188,7 +189,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 /* stamp settings screen */
 .seg.three{grid-template-columns:repeat(3,1fr)}
 .mbox{margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);width:fit-content}
-.mbox canvas{display:block;max-width:100%;max-height:34dvh;touch-action:none;cursor:crosshair}
+.mbox canvas{display:block;max-width:100%;max-height:var(--ph);touch-action:none;cursor:crosshair}
 .card input[type=text],.card textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:0;border-radius:14px;background:var(--surf2);color:var(--ink);box-shadow:none}
 .card textarea{min-height:84px;resize:vertical;display:block}
 .card .fl{display:block;margin:12px 0 6px;font-size:14px;font-weight:600;color:var(--mut)}
@@ -210,6 +211,33 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 #v-sign{padding-bottom:210px}
 [hidden]{display:none!important}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:52px}}
+.signgrid{display:flex;flex-direction:column}.signgrid .side{display:contents}
+.signgrid .pages{order:1}.signgrid .late{order:2}
+.desk{display:none}
+.acct{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:var(--surf2)}
+.acct b{display:block;overflow-wrap:anywhere}.acct p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.acct .dbtn{margin-top:10px}.dbtn button{padding:6px 8px}
+.foot{margin-top:28px;font-size:14px;color:var(--mut)}.foot a{color:inherit}
+/* computer screens: the document on one side, the tools next to it */
+@media(min-width:1000px){
+  #home .wrap{max-width:1040px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #v-sign .wrap,#v-stamp .wrap,#v-make .wrap{max-width:1240px}
+  .signgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 28px;align-items:start;direction:ltr}
+  .signgrid>*{direction:rtl}
+  .signgrid .pages{grid-column:1;grid-row:1;margin-top:4px}
+  .signgrid .side{display:block;grid-column:2;grid-row:1;position:sticky;top:76px;max-height:calc(100dvh - 190px);overflow:auto;padding:4px 6px 12px}
+  .signgrid .side:only-child,.signgrid.empty .side{grid-column:1/-1;position:static;max-height:none;max-width:720px;width:100%;margin:0 auto;box-sizing:border-box}
+  .signgrid.empty{display:block}
+  .side .toolbar{position:static;flex-wrap:wrap;margin-top:12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:none}.side .toolbar button{flex:1 1 40%}
+  .side .selbar{position:static;margin-top:10px}.side .selbar .wrap{padding:0}.side .selbar .in{box-shadow:var(--shadow)}
+  .signgrid:not(.empty) .desk{display:block}
+  .twocol{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 28px;align-items:start;direction:ltr}
+  .twocol>*{direction:rtl;grid-column:2}
+  .twocol .sstick{grid-column:1;grid-row:1/span 9;top:76px}
+  .twocol>.card:nth-child(2){margin-top:4px}
+  :root{--ph:66dvh}
+  .toast{bottom:120px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -245,7 +273,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <div class="wrap">
     <div class="brand"><div class="logo"><svg width="26" height="26"><use href="#i-doc"/></svg></div></div>
     <h1 style="margin-top:18px">כלי PDF</h1>
-    <p class="sub">ממזגים, מפצלים, עורכים, חותמים ומעתיקים טקסט מקובצי PDF, ישר מהטלפון.</p>
+    <p class="sub">ממזגים, מפצלים, עורכים, חותמים ומעתיקים טקסט מקובצי PDF, בטלפון ובמחשב.</p>
     <div class="chip"><i></i>עובד בלי אינטרנט · הקבצים לא יוצאים מהמכשיר</div>
     <div class="tiles">
       <button class="tile big" data-go="merge">
@@ -277,6 +305,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
     </div>
     <button id="inst" hidden>התקנת האפליקציה בטלפון</button>
     <p class="foot">כלי PDF · הכול קורה על המכשיר</p>
+    <p class="foot"><a href="https://davidrotem100-alt.github.io/PDF-Merger-david-/privacy.html">מדיניות פרטיות</a></p>
   </div>
 </div>
 
@@ -359,7 +388,8 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 <!-- text and signature -->
 <section class="view" id="v-sign" hidden>
   <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>טקסט, חתימה וחותמות</h2></div></div>
-  <div class="wrap">
+  <div class="wrap signgrid empty" id="gGrid">
+   <div class="side">
     <p class="lead">מוסיפים טקסט, חתימה או חותמת שמורה, ומכסים בלבן טקסט שרוצים להחליף. גוררים כדי להזיז, ומשנים גודל בעיגול שבפינה.</p>
     <label class="pick" id="gPick"><span class="ic"><svg width="28" height="28"><use href="#i-plus"/></svg></span><b>בחירת קובץ PDF</b><span>קובץ אחד</span><input type="file" id="gFile" accept="application/pdf,.pdf"></label>
     <button class="libbtn" id="gLib"><svg width="22" height="22"><use href="#i-stamp"/></svg>החותמות שלי</button>
@@ -369,15 +399,18 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
       <button id="gAddStamp"><svg width="20" height="20"><use href="#i-stamp"/></svg>חותמת</button>
       <button id="gAddSign"><svg width="20" height="20"><use href="#i-sign"/></svg>חתימה</button>
     </div>
-    <div class="pages" id="gPages"></div>
     <div class="selbar" id="gSelBar" hidden><div class="wrap"><div class="in">
       <label>סיבוב<input type="range" id="gRot" min="-180" max="180" step="1" value="0" dir="ltr"><output id="gRotV">0°</output></label>
       <button id="gSet">הגדרות</button>
       <button id="gAll">לכל העמודים</button>
     </div></div></div>
-    <label class="ck" id="gMarkF" hidden><input type="checkbox" id="gMark" checked><span>להוסיף בתחתית העמוד החתום: "נחתם אלקטרונית באמצעות כלי PDF", עם תאריך ושעה</span></label>
-    <div class="field" id="gNameF" hidden><label for="gName">שם הקובץ החדש</label><input type="text" id="gName" value="חתום"></div>
-    <div class="res" id="gRes"></div>
+    <label class="ck late" id="gMarkF" hidden><input type="checkbox" id="gMark" checked><span>להוסיף בתחתית העמוד החתום: "נחתם אלקטרונית באמצעות כלי PDF", עם תאריך ושעה</span></label>
+    <div class="field late" id="gNameF" hidden><label for="gName">שם הקובץ החדש</label><input type="text" id="gName" value="חתום"></div>
+    <div class="res late" id="gRes"></div>
+    <div class="desk"><div class="dbtn"><button type="button" id="gUndo" disabled>ביטול פעולה</button><button type="button" id="gRedo" disabled>ביצוע חוזר</button></div>
+      <p class="hint">מקלדת: חצים להזזה (עם Shift בצעדים גדולים), Delete למחיקה, Ctrl+Z לביטול, Ctrl+Y לביצוע חוזר, Ctrl+S לשמירת הקובץ.</p></div>
+   </div>
+   <div class="pages" id="gPages"></div>
   </div>
   <div class="bar"><div class="wrap"><div class="prog" id="gProg"><i></i></div><div class="status" id="gStat" role="status"></div><button class="cta" id="gGo" disabled>שמירת הקובץ</button></div></div>
 </section>
@@ -385,7 +418,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 <!-- settings of one stamp or signature -->
 <section class="view" id="v-stamp" hidden>
   <div class="top"><div class="wrap"><button class="back" aria-label="חזרה בלי לשמור"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2 id="sTitle">הגדרות חותמת</h2></div></div>
-  <div class="wrap">
+  <div class="wrap twocol">
     <div class="sstick"><div class="sprev" id="sPrev"><img class="bg" id="sBg" alt=""><img id="sIm" alt=""><p id="sLine">נחתם אלקטרונית באמצעות כלי PDF · תאריך ושעה</p></div>
     <p class="hint" id="sHint"></p></div>
     <div class="card"><h3>צבע</h3>
@@ -402,7 +435,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 <!-- draw a new stamp -->
 <section class="view" id="v-make" hidden>
   <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>שרטוט חותמת</h2></div></div>
-  <div class="wrap">
+  <div class="wrap twocol">
     <div class="sstick"><div class="mbox"><canvas id="mkCv" aria-label="החותמת. אפשר לצייר עליה באצבע"></canvas></div><p class="hint">מציירים באצבע ישר על החותמת.</p></div>
     <div class="card"><h3>ציור באצבע</h3>
       <label class="fl" for="mkPen" style="margin-top:0">עובי הקו</label><input type="range" id="mkPen" min="4" max="40" value="12" dir="ltr">
@@ -449,8 +482,11 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <div class="stamps" id="stList"></div>
   <label class="pick small"><span class="ic"><svg width="22" height="22"><use href="#i-plus"/></svg></span><b>הוספת חותמת מתמונה</b><input type="file" id="stFile" accept="image/*"></label>
   <button type="button" class="libbtn" id="stDraw" style="background:var(--surf2);box-shadow:none"><svg width="22" height="22"><use href="#i-sign"/></svg>שרטוט חותמת חדשה</button>
-  <p class="hint">מצלמים חותמת קיימת על דף לבן, או משרטטים חדשה: מסגרת, טקסט וציור באצבע. החותמות נשמרות רק במכשיר הזה.</p>
-  <div class="dbtn" style="grid-template-columns:1fr"><button type="button" id="stClose">סגירה</button></div>
+  <p class="hint">מצלמים חותמת קיימת על דף לבן, או משרטטים חדשה: מסגרת, טקסט וציור באצבע. </p>
+  <div class="acct" id="acBox"><b id="acT"></b><p id="acS"></p><div class="dbtn"><button type="button" class="ok" id="acGo"></button><button type="button" id="acOut">התנתקות</button></div></div>
+  <div class="dbtn"><button type="button" id="stExp">ייצוא לקובץ</button><button type="button" id="stImp">ייבוא מקובץ</button></div>
+  <input type="file" id="stImpF" accept="application/json,.json" hidden>
+  <div class="dbtn" style="grid-template-columns:1fr;margin-top:8px"><button type="button" id="stClose">סגירה</button></div>
 </dialog>
 <dialog id="dlgNew">
   <h3>חותמת חדשה</h3>
@@ -466,8 +502,14 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <h3 id="dcH">הצהרה</h3>
   <img id="dcImg" alt="" style="display:block;width:100%;height:110px;object-fit:contain;background:#fff;border-radius:14px;padding:8px">
   <label class="ck"><input type="checkbox" id="dcCk"><span id="dcTxt"></span></label>
-  <p class="hint">ההצהרה ומועד האישור נשמרים עם החותמת, במכשיר הזה בלבד.</p>
+  <p class="hint">ההצהרה ומועד האישור נשמרים יחד עם החותמת.</p>
   <div class="dbtn"><button type="button" id="dcNo">ביטול</button><button type="button" class="ok" id="dcOk" disabled>אישור</button></div>
+</dialog>
+<dialog id="dlgOut">
+  <h3>התנתקות מחשבון Google</h3>
+  <p class="hint">החותמות שב-Google Drive יישארו שם. אפשר להתחבר שוב בכל זמן.</p>
+  <label class="ck"><input type="checkbox" id="acWipe"><span>למחוק את החותמות מהמכשיר הזה (מתאים למחשב משותף)</span></label>
+  <div class="dbtn"><button type="button" id="acNo">ביטול</button><button type="button" class="ok" id="acYes">התנתקות</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -891,6 +933,19 @@ $('rHits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* ---------- text and signature ---------- */
 let gBytes=null,gView=null,gObjs=[],gSel=null,gId=0;
+/* undo: a copy of the list is kept whenever something on the pages has really changed */
+let gPast=[],gNext=[],gLast=null;
+const gKey=()=>({k:JSON.stringify(gObjs.map(o=>[o.id,o.page,o.x,o.y,o.w,o.h,o.rot||0,o.color||''])),v:gObjs.map(o=>({...o}))});
+function gTrack(){
+  const n=gKey();
+  if(gLast&&n.k!==gLast.k){gPast.push(gLast);if(gPast.length>60)gPast.shift();gNext=[]}
+  gLast=n;$('gUndo').disabled=!gPast.length;$('gRedo').disabled=!gNext.length;
+}
+function gStep(from,to){
+  gTrack();if(!from.length)return;
+  to.push(gLast);gLast=from.pop();gObjs=gLast.v.map(o=>({...o}));gSel=null;$('gRes').innerHTML='';gRender();
+}
+$('gUndo').addEventListener('click',()=>gStep(gPast,gNext));$('gRedo').addEventListener('click',()=>gStep(gNext,gPast));
 const isSigned=o=>o.type==='sign'||o.type==='stamp';
 const RTL=/[\u0590-\u05FF\u0600-\u06FF]/;
 function textImage(text,color){
@@ -915,7 +970,7 @@ function gRender(){
       style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${o.h*100}%">${o.src?`<img src="${o.src}" alt="" style="transform:rotate(${o.rot||0}deg)">`:''}
       <button class="del" data-del="${o.id}" aria-label="מחיקה">${ico('x',14)}</button><span class="rz" aria-hidden="true"></span></div>`).join('');
   });
-  $('gGo').disabled=!gObjs.length;$('gMarkF').hidden=!gObjs.some(isSigned);gSelBar();
+  $('gGo').disabled=!gObjs.length;$('gMarkF').hidden=!gObjs.some(isSigned);gSelBar();gTrack();
 }
 /* the page whose middle is closest to the middle of the screen */
 function currentPage(){
@@ -940,11 +995,12 @@ picker($('gFile'),async files=>{
   if(gView)gView.io.disconnect();
   try{
     gBytes=await readBytes(f);await loadPdf(gBytes);
+    $('gGrid').classList.remove('empty');
     gView=await pageList($('gPages'),gBytes,async div=>{if(!div.querySelector('.layer')){const l=document.createElement('div');l.className='layer';div.append(l)}gRender()});
     $('gPages').querySelectorAll('.pg').forEach(div=>{const l=document.createElement('div');l.className='layer';div.append(l)});
-    $('gMark').checked=true;$('gTools').hidden=false;$('gLib').hidden=true;$('gNameF').hidden=false;$('gName').value=base(f)+'_חתום';
+    $('gMark').checked=true;$('gGrid').classList.remove('empty');gPast=[];gNext=[];gLast=gKey();$('gTools').hidden=false;$('gLib').hidden=true;$('gNameF').hidden=false;$('gName').value=base(f)+'_חתום';
     compact('gPick',true,'החלפת קובץ');st('g',`${gView.doc.numPages} עמודים. בוחרים כלי למעלה.`);
-  }catch(e){st('g',BAD);$('gTools').hidden=true;$('gLib').hidden=false}
+  }catch(e){st('g',BAD);$('gTools').hidden=true;$('gLib').hidden=false;$('gGrid').classList.add('empty');$('gPages').innerHTML=''}
   gRender();
 });
 /* text */
@@ -996,15 +1052,17 @@ function declare(name,src){
 $('dcCk').addEventListener('change',()=>{$('dcOk').disabled=!$('dcCk').checked});
 $('dcOk').addEventListener('click',()=>$('dlgDecl').close('ok'));
 $('dcNo').addEventListener('click',()=>$('dlgDecl').close(''));
+const newUid=()=>Date.now().toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36)).join('');
 async function stampSave(s){
-  try{await stRun('readwrite',o=>o.add(s));navigator.storage?.persist?.().catch(()=>{});toast('נשמר בחותמות שלי');return true}
+  try{await stRun('readwrite',o=>o.add({uid:newUid(),...s}));acSync();navigator.storage?.persist?.().catch(()=>{});toast('נשמר בחותמות שלי');return true}
   catch(e){toast('לא הצלחתי לשמור במכשיר');return false}
 }
 async function stShow(){
   let bad=false;
-  try{stItems=await stRun('readonly',o=>o.getAll())}catch(e){stItems=[];bad=true}
+  try{stItems=await stAll()}catch(e){stItems=[];bad=true}
   $('stList').innerHTML=stItems.length?stItems.map(s=>`<div class="stamp"><button type="button" class="use" data-use="${s.id}"><img src="${s.src}" alt=""><span>${esc(s.name)}</span></button><button type="button" class="rm" data-rm="${s.id}" aria-label="מחיקת ${esc(s.name)}">${ico('x',16)}</button></div>`).join('')
     :`<p class="empty">${bad?'לא הצלחתי לפתוח את החותמות השמורות.':'עוד אין חותמות שמורות.'}</p>`;
+  $('stExp').disabled=!stItems.length;acShow();
   if(!$('dlgStamps').open)$('dlgStamps').showModal();
 }
 $('gLib').addEventListener('click',stShow);$('gAddStamp').addEventListener('click',stShow);
@@ -1013,7 +1071,7 @@ $('stList').addEventListener('click',async e=>{
   const rm=e.target.closest('[data-rm]'),use=e.target.closest('[data-use]');
   if(rm){
     const s=stItems.find(x=>x.id===+rm.dataset.rm);
-    if(rm.dataset.sure){try{await stRun('readwrite',o=>o.delete(s.id))}catch(err){toast('המחיקה נכשלה')}stShow()}
+    if(rm.dataset.sure){try{await stRun('readwrite',o=>o.delete(s.id));acGone(s.uid);acSync()}catch(err){toast('המחיקה נכשלה')}stShow()}
     else{rm.dataset.sure=1;rm.style.color='var(--red)';toast('לחיצה נוספת תמחק את החותמת')}
   }else if(use){
     if($('gTools').hidden){$('dlgStamps').close();toast('קודם בוחרים קובץ PDF');return}
@@ -1021,11 +1079,158 @@ $('stList').addEventListener('click',async e=>{
     /* stamps saved before version 5.1 have no declaration yet: ask once */
     if(!s.declared){
       const at=await declare(s.name,s.src);if(!at)return;
-      s.declared=at;try{await stRun('readwrite',o=>o.put(s))}catch(err){}
+      s.declared=at;try{await stRun('readwrite',o=>o.put(s));acSync()}catch(err){}
     }
     $('dlgStamps').close();openSet(placeObj({type:'stamp',src:s.src,aspect:s.aspect,wFrac:.3},currentPage()),true);
   }
 });
+/* every stamp has its own id, so the same stamp is recognised on every device */
+async function stAll(){
+  const all=await stRun('readonly',o=>o.getAll());
+  for(const x of all)if(!x.uid){x.uid=newUid();await stRun('readwrite',o=>o.put(x))}
+  return all;
+}
+/* Stamps that come from a file or from Drive are checked before they are used: only a PNG picture and plain values get in. */
+function stClean(x){
+  if(!x||typeof x.src!=='string'||x.src.length>8e6||!/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(x.src))return null;
+  if(typeof x.uid!=='string'||!/^[\w-]{6,64}$/.test(x.uid)||!(x.aspect>.01&&x.aspect<100))return null;
+  const o={uid:x.uid,name:String(x.name||'חותמת').slice(0,40),src:x.src,aspect:+x.aspect};
+  if(typeof x.declared==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x.declared))o.declared=x.declared;
+  return o;
+}
+const stPack=all=>({app:'pdf-tool-stamps',v:1,stamps:all.map(stClean).filter(Boolean)});
+$('stExp').addEventListener('click',async()=>{
+  const text=JSON.stringify(stPack(await stAll())),name=`החותמות שלי ${new Date().toISOString().slice(0,10)}.json`,bytes=new TextEncoder().encode(text);
+  if(window.Android)return Android.saveAs(name,toB64(bytes),'application/json');
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3e4);
+  toast('הקובץ נשמר. החותמות נמצאות בו, אז כדאי לשמור עליו');
+});
+$('stImp').addEventListener('click',()=>$('stImpF').click());
+$('stImpF').addEventListener('change',async()=>{
+  const f=$('stImpF').files[0];$('stImpF').value='';if(!f)return;
+  let list=null;
+  try{if(f.size<6e7){const d=JSON.parse(await f.text());if(d.app==='pdf-tool-stamps'&&Array.isArray(d.stamps))list=d.stamps.map(stClean).filter(Boolean)}}catch(e){}
+  if(!list){toast('זה לא קובץ חותמות של כלי PDF');return}
+  const have=await stAll();let n=0;
+  try{
+    for(const x of list){
+      if(have.some(h=>h.uid===x.uid||h.src===x.src))continue;
+      delete x.declared; /* a file can come from anyone, so whoever imports it declares again on first use */
+      acGone(x.uid,true);await stRun('readwrite',o=>o.add(x));have.push(x);n++;
+    }
+  }catch(e){toast('לא הצלחתי לשמור במכשיר');return}
+  toast(n?(n===1?'נוספה חותמת אחת':`נוספו ${n} חותמות`):'כל החותמות שבקובץ כבר נמצאות כאן');acSync();stShow();
+});
+
+/* ---------- Google account: the stamps are kept in a hidden folder in the person's own Drive, which only this tool can open ----------
+   PDF files are never sent. The phone app asks for permission through Android, the web version through Google's sign-in window. */
+const GWEB=''; /* OAuth client id of the web version, from Google Cloud. It is not a secret. */
+const GSCOPE='https://www.googleapis.com/auth/drive.appdata',GAPI='https://www.googleapis.com/drive/v3/files',GUP='https://www.googleapis.com/upload/drive/v3/files',GFILE='stamps.json';
+const G=Object.assign({on:false,email:'',last:0,gone:{}},(()=>{try{return JSON.parse(localStorage.getItem('pdf-google'))||{}}catch(e){return{}}})());
+let gTok=null,gExp=0,gWhy='',gBusy=false,gAgain=false,gTokRes=null,gTokP=null,gsiP=null;
+const acKeep=()=>{try{localStorage.setItem('pdf-google',JSON.stringify({on:G.on,email:G.email,last:G.last,gone:G.gone}))}catch(e){}};
+const acCan=()=>window.Android?!!Android.googleToken:!!GWEB&&location.protocol.startsWith('http');
+function acGone(uid,back){if(!uid)return;if(back)delete G.gone[uid];else G.gone[uid]=Date.now();acKeep()}
+window.onGoogleToken=(t,why)=>{if(t){gTok=t;gExp=Date.now()+50*60e3}gWhy=why||'';const f=gTokRes;gTokRes=null;if(f)f(t||null)};
+const gsi=()=>gsiP||(gsiP=new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://accounts.google.com/gsi/client';e.onload=res;e.onerror=()=>{gsiP=null;e.remove();rej(new Error('offline'))};document.head.append(e)}));
+/* on the web a new permission can be asked for only right after a click, so interactive=false gives null once the hour is over */
+function acToken(interactive){
+  if(gTok&&Date.now()<gExp)return Promise.resolve(gTok);
+  if(gTokP)return gTokP;
+  if(!window.Android&&!interactive)return Promise.resolve(null);
+  gTokP=(window.Android?Promise.resolve():gsi()).then(()=>new Promise(res=>{
+    gTokRes=res;
+    if(window.Android)return Android.googleToken(!!interactive);
+    google.accounts.oauth2.initTokenClient({client_id:GWEB,scope:GSCOPE+' https://www.googleapis.com/auth/userinfo.email',login_hint:G.on?G.email:undefined,
+      callback:r=>onGoogleToken(r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,GSCOPE)?r.access_token:null,r.error||(r.access_token?'no_scope':'')),
+      error_callback:e=>onGoogleToken(null,e&&e.type||'closed')}).requestAccessToken({prompt:G.on?'':'select_account'});
+  })).catch(e=>{gWhy=e.message;return null}).finally(()=>{gTokP=null});
+  return gTokP;
+}
+async function gFetch(url,opt={},again){
+  const t=await acToken(false);if(!t)throw new Error('auth');
+  const x=await fetch(url,{...opt,cache:'no-store',headers:{...(opt.headers||{}),Authorization:'Bearer '+t}});
+  if(x.status===401&&!again){gTok=null;return gFetch(url,opt,true)}
+  if(!x.ok)throw new Error('drive '+x.status);
+  return x;
+}
+/* Joins the stamps of all devices. A stamp deleted on one device is deleted on the others too. */
+async function acSync(){
+  if(!G.on||!acCan())return;
+  if(gBusy){gAgain=true;return}
+  gBusy=true;gWhy='';acShow();let changed=false;
+  try{
+    const q=new URLSearchParams({spaces:'appDataFolder',q:`name='${GFILE}' and trashed=false`,orderBy:'createdTime',fields:'files(id)'});
+    const files=(await (await gFetch(GAPI+'?'+q)).json()).files||[],far=new Map(),gone={};let dirty=!files.length;
+    for(const f of files){
+      const d=await (await gFetch(`${GAPI}/${f.id}?alt=media`)).json();
+      if(d.app!=='pdf-tool-stamps'||!Array.isArray(d.stamps))throw new Error('bad');
+      d.stamps.map(stClean).filter(Boolean).forEach(x=>{if(!far.has(x.uid)||x.declared)far.set(x.uid,x)});
+      for(const [k,t] of Object.entries(d.gone||{}))if(/^[\w-]{6,64}$/.test(k)&&t>0)gone[k]=+t;
+    }
+    if(!G.on)return;
+    for(const k in G.gone)if(!gone[k]){gone[k]=G.gone[k];dirty=true}
+    const here=await stAll();
+    for(const x of here){
+      if(gone[x.uid]){await stRun('readwrite',o=>o.delete(x.id));changed=true;continue}
+      const y=far.get(x.uid);
+      if(y&&y.declared&&!x.declared){x.declared=y.declared;await stRun('readwrite',o=>o.put(x));changed=true}
+      if(!y||x.declared&&!y.declared)dirty=true;
+    }
+    for(const y of far.values()){
+      if(gone[y.uid]){dirty=true;continue}
+      if(!here.some(x=>x.uid===y.uid)){await stRun('readwrite',o=>o.add(y));changed=true}
+    }
+    G.gone=Object.fromEntries(Object.entries(gone).sort((a,b)=>b[1]-a[1]).slice(0,2000));acKeep();
+    if(dirty){
+      const body=JSON.stringify({...stPack((await stAll()).filter(x=>!G.gone[x.uid])),gone:G.gone});
+      let id=files[0]&&files[0].id;
+      if(!id)id=(await (await gFetch(GAPI+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:GFILE,parents:['appDataFolder']})})).json()).id;
+      await gFetch(`${GUP}/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+    }
+    G.last=Date.now();acKeep();
+  }catch(e){gWhy=e.message||'failed'}
+  gBusy=false;
+  if(changed&&$('dlgStamps').open)await stShow();else acShow();
+  if(gAgain){gAgain=false;if(!gWhy)acSync()}
+}
+function acShow(){
+  const can=acCan();$('acBox').hidden=!can;if(!can)return;
+  if(!window.Android)gsi().catch(()=>{}); /* loaded ahead, so the sign-in window opens straight from the click */
+  $('acT').textContent=G.on?(G.email||'מחובר לחשבון Google'):'שמירה בחשבון Google';
+  const need=G.on&&(gWhy==='auth'||!window.Android&&!(gTok&&Date.now()<gExp));
+  $('acS').textContent=!G.on?'גיבוי ב-Google Drive שלך, ואותן חותמות בטלפון ובמחשב. קובצי PDF לא נשלחים.'
+    :gBusy?'מסנכרן…':need?'כדי לעדכן את החותמות לוחצים על "סנכרון".'
+    :gWhy?(gWhy==='bad'?'הקובץ ב-Drive לא תקין, ולכן לא שיניתי אותו.':'הסנכרון לא הצליח. החותמות שמורות במכשיר.')
+    :G.last?'סונכרן: '+new Date(G.last).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  $('acGo').textContent=G.on?'סנכרון':'חיבור לחשבון';$('acGo').disabled=gBusy;$('acOut').hidden=!G.on;
+  $('acGo').parentElement.style.gridTemplateColumns=G.on?'':'1fr';
+}
+$('acGo').addEventListener('click',async()=>{
+  const t=await acToken(true);
+  if(!t){
+    const w=gWhy;toast(/^10:|DEVELOPER/.test(w)?'החיבור עוד לא הוגדר ב-Google Cloud':w==='no_scope'?'צריך לסמן את האישור לשמירה ב-Drive':w==='offline'?'אין חיבור לאינטרנט':'החיבור לא הושלם');
+    console.warn('google',w);acShow();return;
+  }
+  if(!G.on||!G.email){
+    try{G.email=(await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+t}})).json()).email||''}catch(e){}
+    G.on=true;acKeep();
+  }
+  acSync();
+});
+$('acOut').addEventListener('click',()=>{$('acWipe').checked=false;$('dlgOut').showModal()});
+$('acNo').addEventListener('click',()=>$('dlgOut').close());
+$('acYes').addEventListener('click',async()=>{
+  if(gBusy){toast('רגע, הסנכרון עוד רץ');return}
+  /* on the phone the permission is cancelled too, so another account can be chosen next time */
+  if(window.Android&&gTok)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(gTok),{method:'POST',mode:'no-cors'}).catch(()=>{});
+  Object.assign(G,{on:false,email:'',last:0,gone:{}});gTok=null;gWhy='';acKeep();
+  if($('acWipe').checked)try{await stRun('readwrite',o=>o.clear())}catch(e){toast('המחיקה נכשלה')}
+  $('dlgOut').close();stShow();
+});
+if(window.Android)setTimeout(acSync,800);
+addEventListener('online',()=>acSync());
+
 /* new stamp from a picture: crop, remove the paper, save */
 let nSrc=null,nCrop=null,nOut=null,nT=0;
 function fit(img,w,h,max){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
@@ -1112,6 +1317,7 @@ $('gRot').addEventListener('input',()=>{
   let v=+$('gRot').value;if(Math.abs(v)<3)v=0;o.rot=v;$('gRotV').textContent=v+'°';$('gRes').innerHTML='';
   const im=document.querySelector(`.ob[data-id="${o.id}"] img`);if(im)im.style.transform=`rotate(${v}deg)`;
 });
+$('gRot').addEventListener('change',gTrack);
 $('gAll').addEventListener('click',()=>{const o=gObjs.find(x=>x.id===gSel);if(o){toAll(o);toast(`נוסף לכל ${gView.doc.numPages} העמודים`)}});
 function toAll(o){
   const size=n=>gView.info[n-1].vp1,s=size(o.page),asp=o.w*s.width/(o.h*s.height);
@@ -1146,7 +1352,7 @@ function openSet(o,isNew){
   $('sTitle').textContent=d.type==='sign'?'הגדרות חתימה':'הגדרות חותמת';
   $('sHint').textContent=`עמוד ${d.page}. נוגעים בדף או גוררים כדי למקם.`+(d.group?' השינויים יחולו על כל העמודים.':'');
   $('sSave').textContent=isNew?'הוספה למסמך':'שמירת השינויים';
-  Object.assign($('sPrev').style,{aspectRatio:ar,width:`min(100%,${(34*ar).toFixed(2)}dvh)`});
+  Object.assign($('sPrev').style,{aspectRatio:ar,width:`min(100%,calc(var(--ph)*${ar.toFixed(4)}))`});
   const bg=$('gPages').children[d.page-1].querySelector(':scope>img');$('sBg').hidden=!bg;if(bg)$('sBg').src=bg.src;
   document.querySelector(`[name=sMode][value=${d.color?'tint':'orig'}]`).checked=true;
   document.querySelectorAll('[name=sCol]').forEach(i=>i.checked=i.value===(d.color||INKS[0][1]));
@@ -1324,7 +1530,7 @@ $('gPages').addEventListener('pointermove',e=>{
   const el=document.querySelector(`.ob[data-id="${o.id}"]`);
   if(el)Object.assign(el.style,{left:o.x*100+'%',top:o.y*100+'%',width:o.w*100+'%',height:o.h*100+'%'});
 });
-['pointerup','pointercancel'].forEach(t=>$('gPages').addEventListener(t,()=>{drag=null}));
+['pointerup','pointercancel'].forEach(t=>$('gPages').addEventListener(t,()=>{if(drag){drag=null;gTrack()}}));
 /* turn a canvas by deg degrees clockwise */
 function turn(c,deg){
   deg=((deg%360)+360)%360;if(!deg)return c;
@@ -1369,6 +1575,33 @@ $('gGo').addEventListener('click',async()=>{
   }catch(e){st('g','השמירה נכשלה: '+e.message)}
   prog('g',null);$('gGo').disabled=!gObjs.length;
 });
+
+/* ---------- keyboard and dropping files (computer) ---------- */
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  const v=location.hash.slice(1),el=document.activeElement,typing=el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT'&&el.type==='text'),field=typing||el&&el.tagName==='INPUT',cmd=e.ctrlKey||e.metaKey;
+  const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],step=e.shiftKey?.03:.003;
+  if(v==='stamp'&&window.stampDraft&&move&&!field&&!cmd){
+    const d=stampDraft;e.preventDefault();d.x=Math.min(1-d.w,Math.max(0,d.x+move[0]*step));d.y=Math.min(1-d.h,Math.max(0,d.y+move[1]*step));sDraw();return;
+  }
+  if(v!=='sign'||!gView)return;
+  if(cmd&&!e.altKey){
+    if(e.code==='KeyS'){e.preventDefault();if(!$('gGo').disabled)$('gGo').click()}
+    else if(!typing&&(e.code==='KeyY'||e.code==='KeyZ'&&e.shiftKey)){e.preventDefault();gStep(gNext,gPast)}
+    else if(!typing&&e.code==='KeyZ'){e.preventDefault();gStep(gPast,gNext)}
+    return;
+  }
+  const o=gObjs.find(x=>x.id===gSel);if(!o||typing)return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();gObjs=gObjs.filter(x=>x!==o);gSel=null;$('gRes').innerHTML='';gRender()}
+  else if(e.key==='Escape'){gSel=null;gRender()}
+  else if(move&&!field){
+    e.preventDefault();o.x=Math.min(1-o.w,Math.max(0,o.x+move[0]*step));o.y=Math.min(1-o.h,Math.max(0,o.y+move[1]*step));$('gRes').innerHTML='';
+    const b=document.querySelector(`.ob[data-id="${o.id}"]`);if(b){b.style.left=o.x*100+'%';b.style.top=o.y*100+'%'}
+  }
+});
+addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')&&location.hash==='#sign'&&gView)gTrack()});
+/* a file dropped beside the box must not replace the page and lose the work */
+['dragover','drop'].forEach(t=>addEventListener(t,e=>e.preventDefault()));
 
 /* ---------- install button and offline support (web version) ---------- */
 let ip=null;
