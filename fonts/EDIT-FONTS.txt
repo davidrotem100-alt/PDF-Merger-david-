@@ -1,0 +1,5 @@
+edit-sans*.ttf, edit-serif*.ttf: subsets of Liberation Sans / Liberation Serif, renamed.
+  Digitized data copyright (c) 2010 Google Corporation, Copyright (c) 2012 Red Hat, Inc. (Reserved Font Names "Arimo", "Tinos", "Cousine", "Liberation")
+edit-david*.ttf: subsets of David Libre, renamed.
+  Copyright 2016 The David Libre Project Authors (https://github.com/meirsadan/david-libre)
+All under the SIL Open Font License 1.1 (see OFL.txt).

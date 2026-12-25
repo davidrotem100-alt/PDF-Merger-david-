@@ -206,6 +206,22 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 .srow{display:flex;align-items:center;gap:10px}.srow output{flex:none;width:44px;text-align:center;direction:ltr}
 .selbar output{flex:none;width:42px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
 #v-sign{padding-bottom:210px}
+/* edit words */
+#wPages .pg{container-type:inline-size}
+.wl{position:absolute;inset:0;z-index:2;cursor:text}
+.sg,.wc{position:absolute;border:0;padding:0;background:none;border-radius:2px;cursor:text}
+.sg:hover{background:rgba(228,0,43,.1);box-shadow:0 0 0 1px rgba(228,0,43,.45)}
+.wt{position:absolute;white-space:pre;line-height:1.2;min-width:4px;font-kerning:none;font-variant-ligatures:none;cursor:text;outline:0}
+.wt.sel{outline:2px solid var(--red);outline-offset:3px;min-width:1.2em;caret-color:var(--red);user-select:text;-webkit-user-select:text}
+.wh{position:absolute;width:44px;height:28px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:4px;cursor:move;touch-action:none;z-index:4}
+.wh i{width:4px;height:4px;border-radius:50%;background:#fff}
+.wtools{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:8px;border-radius:16px;background:var(--surf);box-shadow:var(--shadow)}
+.wtools button,.wtools select{min-height:44px;min-width:44px;border:0;border-radius:12px;background:var(--surf2);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:0 12px;cursor:pointer}
+.wtools button:active,.wtools [aria-pressed=true]{background:var(--tint);color:var(--red)}
+.wtools input{width:44px;height:44px;padding:6px;border:0;border-radius:12px;background:var(--surf2);cursor:pointer}
+.wtools output{min-width:34px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.wtools.off>*{opacity:.4;cursor:default}
+#wDone{margin-inline-start:auto;background:var(--ink);color:var(--bg)}
 [hidden]{display:none!important}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
@@ -230,6 +246,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4c-2 0-3 1-3 3v10c0 2 1 3 3 3M11 4c2 0 3 1 3 3M11 20c2 0 3-1 3-3M10 8H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5M18 8h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1"/></symbol>
   <symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 2-3 4-3 2 2 5 2M3 21h18"/><path d="m15 3 3 3-6 6H9V9z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
@@ -243,7 +260,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
   <div class="wrap">
     <div class="brand"><div class="logo"><svg width="26" height="26"><use href="#i-doc"/></svg></div></div>
     <h1 style="margin-top:18px">כלי PDF</h1>
-    <p class="sub">ממזגים, מפצלים, עורכים, חותמים ומעתיקים טקסט מקובצי PDF, ישר מהטלפון.</p>
+    <p class="sub">ממזגים, מפצלים, עורכים, חותמים ומעתיקים טקסט מקובצי PDF, ישר מהמכשיר.</p>
     <div class="chip"><i></i>עובד בלי אינטרנט · הקבצים לא יוצאים מהמכשיר</div>
     <div class="tiles">
       <button class="tile big" data-go="merge">
@@ -267,6 +284,11 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
         <span class="ic"><svg width="26" height="26"><use href="#i-text"/></svg></span>
         <span><h3>קריאה והעתקה</h3><p>סימון, חיפוש והעתקת טקסט</p></span>
       </button>
+      <button class="tile" data-go="words" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:0">
+        <span class="ic"><svg width="26" height="26"><use href="#i-type"/></svg></span>
+        <span><h3>עריכת מילים והקלדה</h3><p>שינוי ומחיקה של מילים שכבר בקובץ, והקלדה ישר על הדף</p></span>
+        <svg class="go-ar" width="22" height="22"><use href="#i-next"/></svg>
+      </button>
       <button class="tile" data-go="sign" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:0">
         <span class="ic"><svg width="26" height="26"><use href="#i-sign"/></svg></span>
         <span><h3>טקסט, חתימה וחותמות</h3><p>הוספת טקסט, חתימה באצבע, והחותמות השמורות שלך</p></span>
@@ -277,6 +299,28 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
     <p class="foot">כלי PDF · הכול קורה על המכשיר</p>
   </div>
 </div>
+
+<!-- edit words -->
+<section class="view" id="v-words" hidden>
+  <div class="top"><div class="wrap"><button class="back" aria-label="חזרה"><svg width="22" height="22"><use href="#i-back"/></svg></button><h2>עריכת מילים והקלדה</h2></div></div>
+  <div class="wrap">
+    <p class="lead">נוגעים בשורה כדי לשנות אותה, או במקום ריק כדי להקליד.</p>
+    <label class="pick" id="wPickF"><span class="ic"><svg width="28" height="28"><use href="#i-plus"/></svg></span><b>בחירת קובץ PDF</b><span>קובץ אחד</span><input type="file" id="wFile" accept="application/pdf,.pdf"></label>
+    <p class="hint" id="wNote" hidden>בעמוד הראשון אין טקסט שאפשר לערוך. ייתכן שזה דף סרוק, ואז אפשר רק להקליד עליו.</p>
+    <div class="wtools" id="wTools" hidden>
+      <select id="wFam" aria-label="גופן"><option value="sans">אריאל</option><option value="david">דוד</option><option value="serif">טיימס</option></select>
+      <button type="button" id="wDn" aria-label="הקטנה">−</button><output id="wPt" aria-label="גודל"></output><button type="button" id="wUp" aria-label="הגדלה">+</button>
+      <button type="button" id="wBold" aria-label="מודגש"><b>B</b></button>
+      <input type="color" id="wCol" aria-label="צבע">
+      <button type="button" id="wBack">שחזור</button><button type="button" id="wDel">מחיקה</button>
+      <button type="button" id="wDone" aria-label="סיום">סיום</button>
+    </div>
+    <div class="pages" id="wPages"></div>
+    <div class="field" id="wNameF" hidden><label for="wName">שם הקובץ החדש</label><input type="text" id="wName"></div>
+    <div class="res" id="wRes"></div>
+  </div>
+  <div class="bar"><div class="wrap"><div class="prog" id="wProg"><i></i></div><div class="status" id="wStat" role="status"></div><button class="cta" id="wGo" disabled>שמירת הקובץ</button></div></div>
+</section>
 
 <!-- merge -->
 <section class="view" id="v-merge" hidden>
@@ -470,6 +514,7 @@ dialog input[type=text]{background:var(--surf2);box-shadow:none}
 <div class="toast" id="toast" role="status"></div>
 
 <script>/*PDFLIB*/</script>
+<script type="text/plain" id="wFontData">/*EDITFONTS*/</script>
 <script type="text/plain" id="pdfjsMain">/*PDFJS*/</script>
 <script type="text/plain" id="pdfjsWorker">/*PDFJSW*/</script>
 <script>
@@ -492,7 +537,7 @@ const st=(k,t)=>{$(k+'Stat').textContent=t};
 const prog=(k,f)=>{const p=$(k+'Prog');p.classList.toggle('on',f!=null);p.firstChild.style.width=((f||0)*100)+'%'};
 
 /* ---------- navigation (hash, so the phone's back button works) ---------- */
-const VIEWS=['merge','split','edit','img','read','sign','stamp','make'];
+const VIEWS=['merge','split','edit','img','read','words','sign','stamp','make'];
 function route(){
   const v=location.hash.slice(1);
   if(v==='stamp'&&!window.stampDraft||v==='make'&&!window.makeOpen){history.replaceState(null,'','#sign');return route()}
@@ -1308,6 +1353,411 @@ $('gGo').addEventListener('click',async()=>{
     results($('gRes'),[await out(doc,fname($('gName').value,'חתום'))]);st('g','מוכן');
   }catch(e){st('g','השמירה נכשלה: '+e.message)}
   prog('g',null);$('gGo').disabled=!gObjs.length;
+});
+
+/* ---------- edit words: change text that is already in the file, or type anywhere on the page ---------- */
+const W_FAM={sans:'אריאל',serif:'טיימס',david:'דוד'},W_LH=1.2;
+let wBytes=null,wView=null,wName='',wEds=[],wSel=null,wId=0,wPg={},wFonts=null,wBusy=false;
+const wMul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+const wHeb=/[\u05D0-\u05F4\u0600-\u06FF\uFB1D-\uFB4F]/,wNsm=/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
+const wMir={'(':')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','«':'»','»':'«'};
+const wIsRtl=t=>{let r=0,l=0;for(const c of t)wHeb.test(c)?r++:/\p{L}/u.test(c)&&l++;return r>0&&r>=(r+l)*.3};
+/* letters with the vowel marks that belong to them */
+const wClus=t=>{const o=[];for(const c of t)if(wNsm.test(c)&&o.length)o[o.length-1]+=c;else o.push(c);return o};
+/* Order on the page from left to right. Works both ways: from typing order to page order, and back. */
+function wOrder(cl,rtl,flip){
+  const base=rtl?'R':'L',n=cl.length,t=cl.map(s=>{const c=s[0];return wHeb.test(c)?'R':/\p{L}/u.test(c)?'L':/\d/.test(c)?'E':/[-+]/.test(c)?'S':/[,.:\/\u00A0]/.test(c)?'C':/[%$€₪°#]/.test(c)?'T':'N'});
+  for(let i=1;i<n-1;i++)if((t[i]==='S'||t[i]==='C')&&t[i-1]==='E'&&t[i+1]==='E')t[i]='E';
+  for(let i=0;i<n;i++)if(t[i]==='T'){let j=i;while(t[j]==='T')j++;const e=t[i-1]==='E'||t[j]==='E';for(;i<j;i++)t[i]=e?'E':'N';i--}
+  let last=base;for(let i=0;i<n;i++){if(t[i]==='R'||t[i]==='L')last=t[i];else if(t[i]==='E'&&last==='L')t[i]='L';else if('SCT'.includes(t[i]))t[i]='N'}
+  for(let i=0;i<n;i++)if(t[i]==='N'){
+    let j=i;while(t[j]==='N')j++;
+    const side=x=>x===undefined?base:x==='E'?'R':x,a=side(t[i-1]),b=side(t[j]),v=a===b?a:base;for(;i<j;i++)t[i]=v;i--;
+  }
+  const lv=t.map(x=>rtl?(x==='R'?1:2):x==='L'?0:x==='R'?1:2);
+  for(let i=n-1;i>=0&&/\s/.test(cl[i][0]);i--)lv[i]=rtl?1:0;
+  const ix=cl.map((_,i)=>i);
+  for(let L=Math.max(0,...lv);L>0;L--)for(let i=0;i<n;i++)if(lv[ix[i]]>=L){let j=i;while(j<n&&lv[ix[j]]>=L)j++;const r=ix.slice(i,j).reverse();ix.splice(i,j-i,...r);i=j}
+  return ix.map((i,at)=>{const m=lv[i]%2&&wMir[cl[i]];if(m)flip?.set(at,cl[i]);return m||cl[i]});
+}
+/* Every letter on the page: where it is, how big, which font and colour, and which drawing command made it. */
+function wGlyphs(ol,vp,objs){
+  const O=pdfjsLib.OPS,out=[],ops=[];let depth=0,ann=0,st=[],font=null;
+  let s={m:vp.transform,f:null,fs:0,cs:0,ws:0,hs:1,ld:0,rise:0,mode:0,col:'#000000'},tm=[1,0,0,1,0,0],lm=tm;
+  const save=()=>st.push({...s}),rest=()=>{if(st.length)s=st.pop()},move=(x,y)=>{tm=lm=wMul(lm,[1,0,0,1,x,y])};
+  const setF=(n,z)=>{s.f=n;s.fs=z;font=null;try{font=objs.has(n)?objs.get(n):null}catch(e){}};
+  for(let q=0;q<ol.fnArray.length;q++){
+    const a=ol.argsArray[q];
+    switch(ol.fnArray[q]){
+      case O.save:save();break;case O.restore:rest();if(s.f)setF(s.f,s.fs);break;
+      case O.transform:s.m=wMul(s.m,a);break;
+      case O.paintFormXObjectBegin:save();if(a[0])s.m=wMul(s.m,a[0]);depth++;break;
+      case O.paintFormXObjectEnd:rest();depth--;break;
+      case O.beginAnnotation:ann++;save();break;case O.endAnnotation:ann--;rest();break;
+      case O.beginText:tm=lm=[1,0,0,1,0,0];break;
+      case O.setTextMatrix:tm=lm=[...(a.length===1?a[0]:a)];break;
+      case O.moveText:move(a[0],a[1]);break;
+      case O.setLeadingMoveText:s.ld=-a[1];move(a[0],a[1]);break;
+      case O.setLeading:s.ld=a[0];break;
+      case O.nextLine:move(0,-s.ld);break;
+      case O.setCharSpacing:s.cs=a[0];break;case O.setWordSpacing:s.ws=a[0];break;
+      case O.setHScale:s.hs=a[0]/100;break;case O.setTextRise:s.rise=a[0];break;case O.setTextRenderingMode:s.mode=a[0];break;
+      case O.setFont:setF(a[0],a[1]);break;
+      case O.setGState:for(const [k,v] of a[0]||[])if(k==='Font')setF(v[0],v[1]);break;
+      case O.setFillRGBColor:s.col='#'+[a[0],a[1],a[2]].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');break;
+      case O.showText:{
+        const k=depth||ann?-1:ops.length,fm=font?.fontMatrix?.[0]||.001,list=[];let x=0,i=0;
+        const M=wMul(s.m,tm);
+        for(const g of a[0]){
+          if(typeof g==='number'){x-=g/1000*s.fs*s.hs;continue}
+          if(!g)continue;
+          const adv=g.width*fm*s.fs+s.cs+(g.isSpace?s.ws:0),p=wMul(M,[1,0,0,1,x,s.rise]),e=wMul(M,[1,0,0,1,x+g.width*fm*s.fs*s.hs,s.rise]);
+          const o={k,i:i++,adv,x:p[4],y:p[5],w:e[4]-p[4],flat:Math.abs(e[5]-p[5])<=.02*Math.abs(e[4]-p[4])+.01&&M[0]*s.fs>0&&M[3]*s.fs<0,s:Math.abs(M[3]*s.fs),u:g.unicode||'',f:s.f,fw:g.width*fm,name:font?.name||'',bold:!!(font?.bold||font?.black),col:s.col,mode:s.mode,hs:s.hs*Math.abs(M[0]/M[3]||1)};
+          list.push(o);if(!ann)out.push(o);x+=adv*s.hs;
+        }
+        if(k>=0)ops.push({list,fs:s.fs});
+        tm=wMul(tm,[1,0,0,1,x,0]);
+      }
+    }
+  }
+  return{out,ops};
+}
+/* Lines of text that can be tapped. Far-apart parts of one line (table cells, columns) stay separate. */
+function wSegs(gl){
+  const rows=[];
+  for(const g of gl){
+    if(!g.flat||!g.u||g.s<2||g.s>300)continue;
+    let r=null;for(let i=rows.length-1;i>=0&&i>rows.length-60;i--)if(Math.abs(rows[i].y-g.y)<Math.min(rows[i].s,g.s)*.18&&g.s/rows[i].s>.75&&g.s/rows[i].s<1.33){r=rows[i];break}
+    r?r.g.push(g):rows.push({y:g.y,s:g.s,g:[g]});
+  }
+  const segs=[];
+  for(const r of rows){
+    const marks=r.g.filter(g=>wNsm.test(g.u[0])),gs=r.g.filter(g=>!wNsm.test(g.u[0])).sort((a,b)=>a.x-b.x);let cur=null;
+    const end=()=>{if(cur&&cur.vis.join('').trim())segs.push(cur);cur=null};
+    for(const g of gs){
+      const sp=!g.u.trim();
+      if(cur){
+        const gap=g.x-cur.x1;
+        if(!sp&&gap>g.s*(cur.vis[cur.vis.length-1]===" "?1.1:.5))end();
+        else if(!sp&&cur.lastU===g.u&&g.x-cur.lastX<g.s*.12){cur.g.push(g);continue}  /* the same letter drawn twice to look bold */
+        else if(!sp&&gap>g.s*.17&&cur.vis[cur.vis.length-1]!==' ')cur.vis.push(' ');
+      }
+      if(!cur){if(sp)continue;cur={g:[],vis:[],x0:g.x,x1:g.x,y:g.y,s:g.s}}
+      cur.g.push(g);
+      if(sp){if(cur.vis[cur.vis.length-1]!==' ')cur.vis.push(' ');continue}
+      cur.x1=Math.max(cur.x1,g.x+g.w);cur.lastU=g.u;cur.lastX=g.x;
+      let u=g.u;for(const m of marks)if(!m.done&&m.x>=g.x-g.s*.05&&m.x<g.x+Math.max(g.w,.1)){m.done=1;u+=m.u;cur.g.push(m)}
+      cur.vis.push(...(u.length>1&&!wNsm.test(u[1])?[...u.replace(/[\uFB1D-\uFB4F]/g,c=>c.normalize('NFKD'))]:[u]));
+    }
+    end();
+  }
+  return segs.map((s,id)=>{
+    while(s.vis[s.vis.length-1]===' ')s.vis.pop();
+    const rtl=wIsRtl(s.vis.join('')),n={};s.g.forEach(g=>{if(g.u.trim()){const k=g.f+g.col;(n[k]=n[k]||{c:0,g}).c++}});
+    const m=Object.values(n).sort((a,b)=>b.c-a.c)[0].g,nm=m.name.replace(/^[A-Z]{6}\+/,'');
+    return{id,x0:s.x0,x1:s.x1,y:s.y,s:m.s,g:s.g,rtl,main:m,text:wOrder(s.vis,rtl).join(''),col:m.col,bold:m.bold||/bold|black|heavy/i.test(nm),
+      fam:/david|frank|narkis|guttman|hadas|miriam/i.test(nm)?'david':/times|serif|roman|georgia|garamond|cambria|nimbusrom/i.test(nm)&&!/sans/i.test(nm)?'serif':'sans'};
+  });
+}
+/* ---------- fonts for typed text (real fonts inside the PDF, so the text can be copied and searched) ---------- */
+function wParse(b){
+  const d=new DataView(b.buffer,b.byteOffset,b.length),T={};
+  for(let i=0,n=d.getUint16(4);i<n;i++){const o=12+i*16;T[String.fromCharCode(...b.subarray(o,o+4))]=d.getUint32(o+8)}
+  const em=d.getUint16(T.head+18),lng=d.getInt16(T.head+50),nh=d.getUint16(T.hhea+34),map=new Map();
+  for(let i=0,n=d.getUint16(T.cmap+2);i<n&&!map.size;i++){
+    const o=T.cmap+d.getUint32(T.cmap+4+i*8+4);if(d.getUint16(o)!==4)continue;
+    const c=d.getUint16(o+6);
+    for(let k=0;k<c;k+=2){
+      const e=d.getUint16(o+14+k),s=d.getUint16(o+16+c+k),dl=d.getInt16(o+16+c*2+k),ra=o+16+c*3+k,r=d.getUint16(ra);
+      for(let u=s;u<=e&&u<65535;u++){const g=r?d.getUint16(ra+r+(u-s)*2):u;if(g)map.set(u,(g+(r&&!g?0:dl))&65535)}
+    }
+  }
+  const loc=g=>lng?d.getUint32(T.loca+g*4):d.getUint16(T.loca+g*2)*2;
+  return{bytes:b,em,map,n:d.getUint16(T.maxp+4),asc:d.getInt16(T.hhea+4)/em,desc:d.getInt16(T.hhea+6)/em,
+    adv:g=>d.getUint16(T.hmtx+Math.min(g,nh-1)*4)/em,box:g=>loc(g)===loc(g+1)?[0,0]:[d.getInt16(T.glyf+loc(g)+2)/em,d.getInt16(T.glyf+loc(g)+6)/em]};
+}
+async function wLoadFonts(){
+  if(wFonts)return wFonts;
+  const src=JSON.parse($('wFontData').textContent),F={},x=document.createElement('canvas').getContext('2d');
+  for(const k in src){
+    const b=Uint8Array.from(atob(src[k]),c=>c.charCodeAt(0)),[fam,w]=k.split('-');
+    F[k]=wParse(b);const ff=new FontFace('pe-'+fam,b,{weight:w?'700':'400'});document.fonts.add(await ff.load());
+    x.font=`${w?700:400} 100px pe-${fam}`;const m=x.measureText('א');F[k].base=(W_LH-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent)/100)/2+m.fontBoundingBoxAscent/100;
+  }
+  return wFonts=F;
+}
+const wF=o=>wFonts[o.fam+(o.bold?'-bold':'')];
+/* one line set in one of our fonts: glyph numbers with their places, in units of the font size */
+function wSet(F,line,rtl,flip){
+  const out=[];let x=0,at=0;
+  for(const c of wOrder(wClus(line),rtl,flip)){const say=flip?.get(at++);
+    const g=F.map.get(c.codePointAt(0))||0,w=F.adv(g);out.push({g,x,u:c[0],say});
+    for(const m of c.slice(1)){
+      const k=F.map.get(m.charCodeAt(0));if(!k)continue;
+      const [a,b]=F.box(k),[p,q]=F.box(g);out.push({g:k,x:x+(m==='\u05C1'?q-b:m==='\u05C2'||m==='\u05B9'?p-a:(p+q)/2-(a+b)/2),u:m});
+    }
+    x+=w;
+  }
+  return{out,w:x};
+}
+/* ---------- the page's drawing commands ---------- */
+function wTokens(s){
+  const ops=[],n=s.length;let i=0,args=[];
+  const ws=c=>c===32||c===10||c===13||c===9||c===12||c===0,dl=c=>ws(c)||'()<>[]{}/%'.includes(String.fromCharCode(c));
+  const str=()=>{let d=1,o='';i++;
+    while(i<n){const c=s[i++];
+      if(c==='\\'){const e=s[i++];if(/[0-7]/.test(e)){let v=e;while(v.length<3&&/[0-7]/.test(s[i]||''))v+=s[i++];o+=String.fromCharCode(parseInt(v,8)&255)}
+        else if(e==='\r'){if(s[i]==='\n')i++}else if(e!=='\n')o+={n:'\n',r:'\r',t:'\t',b:'\b',f:'\f'}[e]??e}
+      else if(c==='(' ){d++;o+=c}else if(c===')'){if(!--d)break;o+=c}
+      else if(c==='\r'){if(s[i]==='\n')i++;o+='\n'}else o+=c}
+    return o};
+  const val=()=>{
+    const b=i,c=s[i];
+    if(c==='(')return{t:'s',v:str(),b};
+    if(c==='<'&&s[i+1]==='<'){i+=2;const v=[];while(i<n){skip();if(s[i]==='>'){i+=2;break}v.push(val())}return{t:'d',v,b,e:i}}
+    if(c==='<'){const e=s.indexOf('>',i);let h=s.slice(i+1,e<0?n:e).replace(/[^0-9a-f]/gi,'');if(h.length%2)h+='0';i=e<0?n:e+1;return{t:'s',v:h.replace(/../g,x=>String.fromCharCode(parseInt(x,16))),b}}
+    if(c==='['){i++;const v=[];while(i<n){skip();if(s[i]===']'){i++;break}v.push(val())}return{t:'a',v,b}}
+    if(c==='/'){i++;while(i<n&&!dl(s.charCodeAt(i)))i++;return{t:'n',v:s.slice(b,i),b}}
+    if(dl(s.charCodeAt(i))){i++;return{t:'x',v:c,b}}
+    while(i<n&&!dl(s.charCodeAt(i)))i++;const w=s.slice(b,i);return /^[-+.\d]/.test(w)?{t:'f',v:parseFloat(w)||0,b}:{t:'k',v:w,b};
+  };
+  const skip=()=>{while(i<n){const c=s.charCodeAt(i);if(ws(c))i++;else if(c===37){while(i<n&&s[i]!=='\n'&&s[i]!=='\r')i++}else break}};
+  while(i<n){
+    skip();if(i>=n)break;const v=val();if(v.t!=='k'||/^(true|false|null)$/.test(v.v)){args.push(v);continue}
+    if(v.v==='ID'){i++;const m=/[\s\0]EI(?=[\s\0]|$)/g;m.lastIndex=i;const e=m.exec(s);i=e?m.lastIndex:n;args=[];continue}
+    if(/^(Tj|TJ|'|"|Tf|q|Q|BDC|BMC|EMC)$/.test(v.v))ops.push({op:v.v,a:args,b:args.length?args[0].b:v.b,e:i});
+    args=[];
+  }
+  return ops;
+}
+const wHex=s=>{let h='';for(let i=0;i<s.length;i++)h+=s.charCodeAt(i).toString(16).padStart(2,'0');return h};
+const wNum=v=>(+v.toFixed(4)).toString();
+/* Links each drawing command to the letters it draws. Gives null when the two do not match, and then nothing is removed. */
+function wLink(src,ops){
+  const tk=wTokens(src),shows=[];let f=null;const fst=[],mc=[];
+  for(const o of tk){
+    if(o.op==='q')fst.push(f);else if(o.op==='Q'){if(fst.length)f=fst.pop()}
+    else if(o.op==='Tf')f=o.a[o.a.length-2]?.v;
+    else if(o.op==='BDC'||o.op==='BMC')mc.push(o);else if(o.op==='EMC')mc.pop();
+    else{const last=o.a[o.a.length-1];shows.push({...o,f,mc:[...mc],el:last?(last.t==='a'?last.v:[last]):[]})}
+  }
+  if(shows.length!==ops.length)return null;
+  shows.forEach((o,k)=>{
+    const G=ops[k].list.length,B=o.el.reduce((a,x)=>a+(x.t==='s'?x.v.length:0),0);
+    o.n=G&&B%G===0?B/G:0;if(!o.n)return;
+    let i=0;for(const x of o.el)if(x.t==='s')for(let p=0;p<x.v.length;p+=o.n){const g=ops[k].list[i++];g.hex=wHex(x.v.substr(p,o.n));g.res=o.f}
+  });
+  return shows;
+}
+/* Takes letters out of the page's commands; everything after them stays exactly where it was. */
+function wCut(src,shows,ops,del){
+  const by=new Map(),bad=new Set(),edits=[],dicts=new Set();
+  for(const g of del){if(g.k<0||!shows){bad.add(g);continue}(by.get(g.k)||by.set(g.k,new Set()).get(g.k)).add(g.i)}
+  for(const [k,set] of by){
+    const o=shows[k],L=ops[k].list,fs=ops[k].fs,all=set.size===L.length;
+    if(!fs||!all&&!o.n){L.forEach(g=>set.has(g.i)&&bad.add(g));continue}
+    let r='',i=0;const gap=g=>wNum(-g.adv*1000/fs)+' ';
+    if(all&&!o.n){r=L.map(gap).join('');for(const x of o.el)if(x.t==='f')r+=x.v+' '}
+    else for(const x of o.el){
+      if(x.t==='f'){r+=x.v+' ';continue}if(x.t!=='s')continue;
+      for(let p=0;p<x.v.length;p+=o.n){const g=L[i++];r+=set.has(g.i)?gap(g):'<'+g.hex+'>'}
+    }
+    const pre=o.op==="'"?'T* ':o.op==='"'?`${o.a[0].v} Tw ${o.a[1].v} Tc T* `:'';
+    edits.push([o.b,o.e,`${pre}[${r.replace(/></g,'')}] TJ`]);
+    o.mc.forEach(m=>m.a.forEach(a=>a.t==='d'&&dicts.add(a)));
+  }
+  /* a hidden copy of the old words, kept there for copying and screen readers */
+  for(const d of dicts)for(let j=0;j<d.v.length-1;j++)if(d.v[j].v==='/ActualText')edits.push([d.v[j].b,d.v[j+2]?d.v[j+2].b:d.e-2,'']);
+  edits.sort((a,b)=>b[0]-a[0]);for(const [b,e,t] of edits)src=src.slice(0,b)+t+src.slice(e);
+  return{src,bad};
+}
+/* ---------- screen ---------- */
+const wSize=n=>wView.info[n-1].vp1;
+const wChanged=o=>!o.seg||o.text!==o.seg.text||!o.orig;
+const wReal=()=>wEds.filter(o=>o.seg?wChanged(o):o.text.trim());
+function wCount(){const n=wReal().length;$('wGo').disabled=!n||wBusy;if(wView&&!wBusy)st('w',n?(n===1?'שינוי אחד':n+' שינויים'):'נוגעים בשורה כדי לערוך, או במקום ריק כדי להקליד.')}
+function wPlace(el,o){
+  const v=wSize(o.page),F=wF(o),rtl=o.rtl;
+  Object.assign(el.style,{fontFamily:'pe-'+o.fam,fontWeight:o.bold?700:400,color:o.col,fontSize:o.s/v.width*100+'cqw',top:(o.y-F.base*o.s)/v.height*100+'%',left:rtl?'auto':o.x0/v.width*100+'%',right:rtl?(1-o.x1/v.width)*100+'%':'auto'});
+  el.dir=rtl?'rtl':'ltr';el.style.textAlign=rtl?'right':'left';
+}
+function wRender(page){
+  const l=document.querySelector(`#wPages .pg[data-n="${page}"] .wl`);if(!l)return;
+  const v=wSize(page),eds=wEds.filter(o=>o.page===page),used=new Set(eds.filter(o=>o.seg).map(o=>o.seg.id)),pc=(a,b)=>a/b*100+'%';
+  const box=s=>`left:${pc(s.x0-1,v.width)};top:${pc(s.y-s.s*.92,v.height)};width:${pc(s.x1-s.x0+2,v.width)};height:${pc(s.s*1.2,v.height)}`;
+  l.innerHTML=(wPg[page]?.segs||[]).map(s=>used.has(s.id)?'':`<button type="button" class="sg" data-g="${s.id}" style="${box(s)}" aria-label="עריכת: ${esc(s.text)}"></button>`).join('')
+    +eds.filter(o=>o.seg).map(o=>`<button type="button" class="wc" data-e="${o.id}" aria-label="שורה שנערכה" style="${box(o.seg)};background:${o.bg}"></button>`).join('');
+  for(const o of eds){
+    const el=document.createElement('div');el.className='wt'+(o.id===wSel?' sel':'');el.dataset.e=o.id;el.textContent=o.text;el.spellcheck=false;wPlace(el,o);
+    if(o.id===wSel){try{el.contentEditable='plaintext-only'}catch(e){el.contentEditable='true'}el.setAttribute('role','textbox');el.setAttribute('aria-multiline','true');el.setAttribute('aria-label','הטקסט בדף')}
+    l.append(el);
+    if(o.id===wSel){const h=document.createElement('span');h.className='wh';h.title='גרירה';h.innerHTML='<i></i><i></i><i></i>';l.append(h);wHandle(h,el,l)}
+  }
+  wBar();
+}
+function wHandle(h,el,l){const a=el.getBoundingClientRect(),b=l.getBoundingClientRect(),up=a.top-b.top>40;h.style.left=Math.max(2,Math.min(b.width-46,a.left-b.left+a.width/2-22))+'px';h.style.top=(up?a.top-b.top-34:a.bottom-b.top+6)+'px'}
+function wBar(){
+  const o=wEds.find(x=>x.id===wSel);$('wTools').classList.toggle('off',!o);
+  $('wTools').querySelectorAll('button,select,input').forEach(b=>b.disabled=!o);
+  $('wBold').setAttribute('aria-pressed',!!o?.bold);if(o){$('wFam').value=o.fam;$('wCol').value=o.col;$('wPt').textContent=Math.round(o.s*10)/10}else $('wPt').textContent='';
+  $('wBack').hidden=!o?.seg;wCount();
+}
+/* leaving a text: an empty new one, or an old line that did not change, is dropped */
+function wPick(id){
+  const old=wEds.find(o=>o.id===wSel),now=wEds.find(o=>o.id===id);wSel=id;
+  if(old&&old.id!==id&&(old.seg?!wChanged(old):!old.text.trim()))wEds=wEds.filter(o=>o!==old);
+  if(old)wRender(old.page);if(now&&now.page!==old?.page)wRender(now.page);wBar();
+  if(now){const el=document.querySelector('#wPages .wt.sel');if(el){el.focus({preventScroll:true});const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}}
+}
+/* paper colour around a line, for the preview and for text that cannot be taken out */
+function wPaper(page,s){
+  try{
+    const im=document.querySelector(`#wPages .pg[data-n="${page}"]>img`),v=wSize(page),k=im.naturalWidth/v.width,c=document.createElement('canvas');
+    const x=Math.max(0,(s.x0-3)*k),y=Math.max(0,(s.y-s.s*.95)*k),w=c.width=Math.max(4,(s.x1-s.x0+6)*k|0),h=c.height=Math.max(4,s.s*1.25*k|0),q=c.getContext('2d');
+    q.drawImage(im,x,y,w,h,0,0,w,h);const d=q.getImageData(0,0,w,h).data,n={};let best='',bn=0;
+    for(let i=0;i<d.length;i+=4){const t=[d[i],d[i+1],d[i+2]].map(z=>z>>3).join();const e=n[t]=n[t]||{n:0,c:[0,0,0]};e.n++;for(let j=0;j<3;j++)e.c[j]+=d[i+j];if(e.n>bn){bn=e.n;best=t}}
+    return '#'+n[best].c.map(z=>{z=Math.round(z/bn);return(z>250?255:z).toString(16).padStart(2,'0')}).join('');
+  }catch(e){return'#ffffff'}
+}
+picker($('wFile'),async files=>{
+  const f=files.find(isPdf);if(!f)return;
+  wEds=[];wSel=null;wPg={};wBusy=false;$('wRes').innerHTML='';st('w','פותח…');if(wView)wView.io.disconnect();wView=null;$('wPages').innerHTML='';$('wTools').hidden=true;$('wNameF').hidden=true;$('wGo').disabled=true;$('wNote').hidden=true;
+  try{
+    wBytes=await readBytes(f);const doc=await loadPdf(wBytes);
+    if(doc.isEncrypted){st('w','הקובץ מוגן, ואי אפשר לערוך בו מילים. אפשר לבקש מבעל הקובץ עותק לא מוגן.');return}
+    await wLoadFonts();wName=base(f);
+    const v=await pageList($('wPages'),wBytes,(div,pg)=>wRead(div,pg));wView=v;
+    $('wPages').querySelectorAll('.pg').forEach(d=>{const l=document.createElement('div');l.className='wl';d.append(l)});
+    $('wTools').hidden=false;$('wNameF').hidden=false;$('wName').value=wName+'_ערוך';compact('wPickF',true,'החלפת קובץ');wBar();
+  }catch(e){st('w',BAD)}
+});
+async function wRead(div,pg){
+  const n=+div.dataset.n;if(wPg[n])return;
+  const vp=pg.getViewport({scale:1}),ol=await pg.getOperatorList(),r=wGlyphs(ol,vp,pg.commonObjs);
+  wPg[n]={...r,vp,segs:wSegs(r.out)};
+  if(n===1&&!wPg[n].segs.length)$('wNote').hidden=false;
+  if(wView)wRender(n);
+}
+$('wPages').addEventListener('click',e=>{
+  if(wBusy||!wView||Date.now()-wMoved<50)return;
+  const l=e.target.closest('.wl');if(!l)return;const page=+l.parentElement.dataset.n,v=wSize(page);$('wRes').innerHTML='';
+  const g=e.target.closest('.sg'),t=e.target.closest('[data-e]');
+  if(t){if(+t.dataset.e!==wSel)wPick(+t.dataset.e);else document.querySelector('#wPages .wt.sel')?.focus({preventScroll:true});return}
+  if(e.target.closest('.wh'))return;
+  if(g){
+    const s=wPg[page].segs[g.dataset.g],o={id:++wId,page,seg:s,orig:true,text:s.text,rtl:s.rtl,x0:s.x0,x1:s.x1,y:s.y,s:s.s,col:s.col,fam:s.fam,bold:s.bold,bg:wPaper(page,s)};
+    wEds.push(o);wPick(o.id);return;
+  }
+  if(wSel){wPick(null);return}
+  const r=l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*v.width,y=(e.clientY-r.top)/r.height*v.height;
+  const sz=(wPg[page]?.segs||[]).map(s=>s.s).sort((a,b)=>a-b),s=sz.length?sz[sz.length>>1]:12,near=(wPg[page]?.segs||[]).slice().sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];
+  const o={id:++wId,page,text:'',rtl:true,x0:x,x1:x,y:y+s*.3,s,col:'#000000',fam:near?.fam||'sans',bold:false};
+  wEds.push(o);wPick(o.id);
+});
+$('wPages').addEventListener('input',e=>{
+  const el=e.target.closest('.wt'),o=el&&wEds.find(x=>x.id===+el.dataset.e);if(!o)return;
+  o.text=el.innerText.replace(/\r/g,'').replace(/\n$/,'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'');
+  const r=o.text.trim()?(/\p{L}/u.test(o.text)?wIsRtl(o.text):o.rtl):o.rtl;if(r!==o.rtl){o.rtl=r;wPlace(el,o)}
+  const h=document.querySelector('#wPages .wh');if(h)wHandle(h,el,el.parentElement);wCount();$('wRes').innerHTML='';
+});
+$('wPages').addEventListener('paste',e=>{if(!e.target.closest('.wt'))return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\r/g,''))});
+$('wPages').addEventListener('keydown',e=>{if(e.key==='Escape'&&wSel){e.preventDefault();wPick(null)}});
+let wDrag=null,wMoved=0;
+$('wPages').addEventListener('pointerdown',e=>{
+  const h=e.target.closest('.wh');if(!h)return;e.preventDefault();const o=wEds.find(x=>x.id===wSel),r=h.parentElement.getBoundingClientRect(),v=wSize(o.page);
+  wDrag={o,h,k:v.width/r.width,x:e.clientX,y:e.clientY,a:[o.x0,o.x1,o.y]};h.setPointerCapture(e.pointerId);
+});
+$('wPages').addEventListener('pointermove',e=>{
+  if(!wDrag)return;const {o,h,k,x,y,a}=wDrag,v=wSize(o.page);let dx=(e.clientX-x)*k,dy=(e.clientY-y)*k;
+  dx=Math.max(-(o.rtl?a[1]:a[0])+4,Math.min(v.width-4-(o.rtl?a[1]:a[0]),dx));dy=Math.max(4-a[2],Math.min(v.height-2-a[2],dy));
+  o.x0=a[0]+dx;o.x1=a[1]+dx;o.y=a[2]+dy;if(o.seg)o.moved=true,o.orig=false,o.look=o.look??true;const el=document.querySelector('#wPages .wt.sel');wPlace(el,o);wHandle(h,el,el.parentElement);
+});
+['pointerup','pointercancel'].forEach(t=>$('wPages').addEventListener(t,()=>{if(wDrag){wDrag=null;wMoved=Date.now();wCount();$('wRes').innerHTML=''}}));
+/* the tools must not take the keyboard away from the text */
+$('wTools').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+function wTweak(fn,look){const o=wEds.find(x=>x.id===wSel);if(!o)return;fn(o);if(o.seg){o.orig=false;o.look=look?false:o.look??true}const el=document.querySelector('#wPages .wt.sel');if(el){wPlace(el,o);const h=document.querySelector('#wPages .wh');if(h)wHandle(h,el,el.parentElement)}$('wRes').innerHTML='';wBar()}
+$('wUp').addEventListener('click',()=>wTweak(o=>{o.s=Math.min(200,o.s+(o.s<20?.5:2))}));
+$('wDn').addEventListener('click',()=>wTweak(o=>{o.s=Math.max(4,o.s-(o.s<=20?.5:2))}));
+$('wBold').addEventListener('click',()=>wTweak(o=>{o.bold=!o.bold},true));
+$('wFam').addEventListener('change',()=>wTweak(o=>{o.fam=$('wFam').value},true));
+$('wCol').addEventListener('input',()=>wTweak(o=>{o.col=$('wCol').value}));
+$('wDel').addEventListener('click',()=>{const o=wEds.find(x=>x.id===wSel);if(!o)return;if(o.seg)o.text='';else wEds=wEds.filter(x=>x!==o);wSel=null;$('wRes').innerHTML='';wRender(o.page)});
+$('wBack').addEventListener('click',()=>{const o=wEds.find(x=>x.id===wSel);if(!o)return;wEds=wEds.filter(x=>x!==o);wSel=null;$('wRes').innerHTML='';wRender(o.page)});
+$('wDone').addEventListener('click',()=>{document.activeElement?.blur?.();wPick(null)});
+/* ---------- writing the new file ---------- */
+function wEmbed(doc,key,cache){
+  if(cache[key])return cache[key];
+  const F=wFonts[key],c=doc.context,N=PDFLib.PDFName.of,nm='PdfEdit-'+key,file=c.register(c.flateStream(F.bytes,{Length1:F.bytes.length}));
+  const w=[];for(let g=0;g<F.n;g++)w.push(Math.round(F.adv(g)*1000));
+  const fd=c.register(c.obj({Type:'FontDescriptor',FontName:nm,Flags:4,FontBBox:[-300,-450,1300,1100],ItalicAngle:0,Ascent:Math.round(F.asc*1000),Descent:Math.round(F.desc*1000),CapHeight:700,StemV:/bold/.test(key)?140:80,FontFile2:file}));
+  const cid=c.register(c.obj({Type:'Font',Subtype:'CIDFontType2',BaseFont:nm,CIDSystemInfo:{Registry:PDFLib.PDFString.of('Adobe'),Ordering:PDFLib.PDFString.of('Identity'),Supplement:0},FontDescriptor:fd,DW:0,W:[0,w],CIDToGIDMap:'Identity'}));
+  const rev=new Map();for(const [u,g] of F.map)if(!rev.has(g))rev.set(g,u);
+  const h=v=>v.toString(16).padStart(4,'0'),rows=[...rev].map(([g,u])=>`<${h(g)}> <${h(u)}>`);let cm='/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <ffff> endcodespacerange\n';
+  for(let i=0;i<rows.length;i+=100){const p=rows.slice(i,i+100);cm+=`${p.length} beginbfchar\n${p.join('\n')}\nendbfchar\n`}
+  cm+='endcmap CMapName currentdict /CMap defineresource pop end end';
+  return cache[key]={name:'WEd'+key.replace('-',''),ref:c.register(c.obj({Type:'Font',Subtype:'Type0',BaseFont:nm,Encoding:'Identity-H',DescendantFonts:[cid],ToUnicode:c.register(c.flateStream(cm))}))};
+}
+function wContents(doc,page){
+  const {PDFArray,PDFRawStream,decodePDFRawStream}=PDFLib,c=page.node.Contents();if(!c)return'';
+  const list=c instanceof PDFArray?c.asArray().map(r=>doc.context.lookup(r)):[c];
+  return list.map(s=>{const b=s instanceof PDFRawStream?decodePDFRawStream(s).decode():s.getUnencodedContents();let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return o}).join('\n');
+}
+async function wBuild(){
+  const doc=await loadPdf(wBytes),pages=doc.getPages(),cache={},rep={hid:0,miss:new Set()},N=PDFLib.PDFName.of;
+  const rgb=h=>[1,3,5].map(i=>wNum(parseInt(h.substr(i,2),16)/255)).join(' ');
+  const todo=wReal();
+  for(const n of new Set(todo.map(o=>o.page))){
+    const P=wPg[n],vp=wSize(n),page=pages[n-1],eds=todo.filter(o=>o.page===n);let src=wContents(doc,page),shows=null;
+    try{shows=P&&wLink(src,P.ops)}catch(e){}
+    /* letters of the file's own fonts, so a changed line keeps its exact look when it can */
+    const own={};if(shows)P.ops.forEach(o=>o.list.forEach(g=>{if(g.hex&&g.res&&g.u.length===1){const m=own[g.f+g.res]=own[g.f+g.res]||{};m[g.u]=m[g.u]||{h:g.hex,w:g.fw}}}));
+    const del=eds.filter(o=>o.seg).flatMap(o=>o.seg.g),cut=del.length?wCut(src,shows,P.ops,del):{src,bad:new Set()};
+    const pt=(x,y)=>vp.convertToPdfPoint(x,y);let add='';const used=new Set();
+    for(const o of eds)if(o.seg){
+      const hidden=o.seg.g.some(g=>cut.bad.has(g)),scan=o.seg.g.some(g=>g.mode===3||g.mode===7);
+      if(!hidden&&!scan)continue;if(hidden)rep.hid++;
+      const s=o.seg,c=[[s.x0-1,s.y-s.s*.92],[s.x1+1,s.y-s.s*.92],[s.x1+1,s.y+s.s*.27],[s.x0-1,s.y+s.s*.27]].map(p=>pt(...p).map(wNum).join(' '));
+      add+=`${rgb(o.bg)} rg ${c[0]} m ${c[1]} l ${c[2]} l ${c[3]} l h f\n`;
+    }
+    for(const o of eds){
+      if(!o.text.trim())continue;
+      const m=o.seg?.main,map=o.seg&&(o.orig||o.look)&&m.mode!==3&&own[m.f+m.res];
+      const F=wF(o);
+      o.text.split('\n').forEach((line,q)=>{
+        line=line.replace(/\t/g,'    ').replace(/\s+$/,'');if(!line.trim())return;
+        const flip=new Map(),cl=wOrder(wClus(line),o.rtl,flip);/* a turned bracket still copies as the bracket that was typed */const say=(h,c)=>c?`] TJ /Span <</ActualText <feff${c.charCodeAt(0).toString(16).padStart(4,'0')}>>> BDC [${h}] TJ EMC [`:h;let body='',w=0,z=1,font,size=o.s,sp=0;
+        if(map&&cl.every(c=>/\s/.test(c)||map[c])){
+          font=m.res.slice(1);z=m.hs;const spw=map[' ']?.w||.25,ns=cl.filter(c=>/\s/.test(c)).length;
+          w=cl.reduce((a,c)=>a+(/\s/.test(c)?spw:map[c].w),0)*z;
+          /* lines that were spread to the margins keep their width when the change is small */
+          const want=(o.seg.x1-o.seg.x0)/o.seg.s,ex=ns&&q===0&&o.text.indexOf('\n')<0?(want-w)/ns:0;if(ex&&Math.abs(want-w)<want*.08&&ex>-.1){sp=ex/z;w=want}
+          body=cl.map((c,at)=>/\s/.test(c)?(map[' ']?`<${map[' '].h}>${wNum(-sp*1000)} `:wNum(-(spw+sp)*1000)+' '):say(`<${map[c].h}>`,flip.get(at))).join('').replace(/></g,'');
+        }else{
+          const key=o.fam+(o.bold?'-bold':''),e=wEmbed(doc,key,cache),t=wSet(F,line,o.rtl,new Map());font=e.name;used.add(e);w=t.w;let x=0;
+          for(const g of t.out){if(!g.g)rep.miss.add(g.u);const d=g.x-x;if(Math.abs(d)>1e-4)body+=wNum(-d*1000)+' ';body+=say(`<${g.g.toString(16).padStart(4,'0')}>`,g.say);x=g.x+F.adv(g.g)}
+          body=body.replace(/></g,'');
+        }
+        /* never past the edge of the page */
+        const room=o.rtl?o.x1-6:vp.width-6-o.x0;if(w*size>room&&room>20)z*=room/(w*size),w=room/size;
+        const x=o.rtl?o.x1-w*size:o.x0,y=o.y+q*size*W_LH,p=pt(x,y),ex=pt(x+1,y),ey=pt(x,y-1);
+        add+=`BT /${font} ${wNum(size)} Tf 0 Tr 0 Tc 0 Tw 0 Ts ${wNum(z*100)} Tz ${rgb(o.col)} rg ${[ex[0]-p[0],ex[1]-p[1],ey[0]-p[0],ey[1]-p[1],p[0],p[1]].map(wNum).join(' ')} Tm [${body}] TJ ET\n`;
+      });
+    }
+    const all=`q\n${cut.src}\nQ\nq\n${add}Q\n`,b=new Uint8Array(all.length);for(let i=0;i<all.length;i++)b[i]=all.charCodeAt(i);
+    page.node.normalizedEntries();for(const e of used)page.node.setFontDictionary(N(e.name),e.ref);
+    page.node.set(N('Contents'),doc.context.register(doc.context.flateStream(b)));
+  }
+  return{doc,rep};
+}
+$('wGo').addEventListener('click',async()=>{
+  document.activeElement?.blur?.();wPick(null);wBusy=true;$('wGo').disabled=true;$('wRes').innerHTML='';st('w','שומר…');prog('w',.4);let msg;
+  try{
+    const {doc,rep}=await wBuild();prog('w',.8);
+    results($('wRes'),[await out(doc,fname($('wName').value,'ערוך'))]);msg='מוכן';
+    if(rep.hid)msg+=`. ${rep.hid===1?'בשורה אחת':'ב-'+rep.hid+' שורות'} הטקסט הישן כוסה אבל לא נמחק מהקובץ, ואפשר לחשוף אותו`;
+    if(rep.miss.size)msg+=`. תווים שאין בגופן: ${[...rep.miss].join(' ')}`;
+  }catch(e){msg='השמירה נכשלה: '+e.message}
+  prog('w',null);wBusy=false;$('wGo').disabled=false;st('w',msg);
 });
 
 /* ---------- install button and offline support (web version) ---------- */
