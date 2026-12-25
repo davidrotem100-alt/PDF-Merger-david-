@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'com.david.pdfmerger'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'com.david.pdfmerger'
         minSdk 24
-        targetSdk 34
-        versionCode 9
-        versionName '5.4'
+        targetSdk 36
+        versionCode 10
+        versionName '5.5'
     }
     /* the key comes from the SIGNING_KEY secret (see the workflow) and is never stored in the repository */
     signingConfigs {
